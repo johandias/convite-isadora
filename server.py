@@ -3,24 +3,71 @@ import socketserver
 import os
 import json
 import uuid
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, unquote
 
 http.server.SimpleHTTPRequestHandler.extensions_map.update({
     '.avif': 'image/avif',
     '.webp': 'image/webp',
 })
 
+
+def _load_dotenv(path='.env'):
+    """Carrega KEY=VALUE de um .env para o ambiente, sem sobrescrever o que ja existe."""
+    if not os.path.exists(path):
+        return
+    try:
+        with open(path, 'r', encoding='utf-8') as handle:
+            for raw in handle:
+                line = raw.strip()
+                if not line or line.startswith('#') or '=' not in line:
+                    continue
+                key, _, value = line.partition('=')
+                key = key.strip()
+                value = value.strip().strip('"').strip("'")
+                if key and key not in os.environ:
+                    os.environ[key] = value
+    except Exception as e:
+        print('[dotenv] Nao foi possivel ler', path, '->', e)
+
+
+_load_dotenv()
+
+DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
+_DB_WARNED = False
+
+
+def _parse_database_url(url):
+    """Converte postgresql://user:senha@host:porta/banco nos kwargs do pg8000."""
+    parsed = urlparse(url)
+    if parsed.scheme not in ('postgres', 'postgresql'):
+        raise ValueError("DATABASE_URL deve comecar com postgresql://")
+    if not parsed.hostname or not parsed.username:
+        raise ValueError("DATABASE_URL sem host ou usuario")
+    return {
+        'user': unquote(parsed.username),
+        'password': unquote(parsed.password) if parsed.password else None,
+        'host': parsed.hostname,
+        'port': parsed.port or 5432,
+        'database': (parsed.path or '/postgres').lstrip('/') or 'postgres',
+    }
+
+
 def get_db():
+    """Abre uma conexao com o Postgres do Supabase. Retorna None se nao der."""
+    global _DB_WARNED
+    if not DATABASE_URL:
+        if not _DB_WARNED:
+            print('[DB] DATABASE_URL nao definida. A API responde vazio e o site cai no fallback de js/config.js.')
+            print('[DB] Copie .env.example para .env e preencha a string de conexao do Supabase.')
+            _DB_WARNED = True
+        return None
     try:
         import pg8000.native
+        params = _parse_database_url(DATABASE_URL)
         return pg8000.native.Connection(
-            user="postgres.aggwzqrboinhmzaofkwy",
-            password="dvBP2jk!J/+bG6s",
-            host="aws-0-us-east-2.pooler.supabase.com",
-            port=6543,
-            database="postgres",
             ssl_context=True,
-            timeout=10
+            timeout=10,
+            **params
         )
     except Exception as e:
         print("[DB Connection Error]", e)

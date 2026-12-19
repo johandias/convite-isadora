@@ -694,16 +694,10 @@
 
         <!-- URL da Foto com Presets -->
         <div class="form-group" style="margin-bottom: 8px;">
-          <label class="form-label" for="giftImageInput" style="font-size: 11px;">URL da Foto do Presente</label>
+          <label class="form-label" for="giftImageInput" style="font-size: 11px;">URL da Foto do Presente (opcional)</label>
           <input type="url" id="giftImageInput" class="form-input" placeholder="https://exemplo.com/foto.jpg">
           <div style="margin-top: 4px;">
-            <span style="font-size: 10px; color: var(--text-muted);">Sugestões rápidas:</span>
-            <div style="margin-top: 2px;">
-              <button type="button" class="preset-img-btn" data-url="https://images.unsplash.com/photo-1591088398332-8a7791972843?w=500&auto=format&fit=crop&q=80">👶 Carrinho</button>
-              <button type="button" class="preset-img-btn" data-url="https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=500&auto=format&fit=crop&q=80">👗 Vestidinho</button>
-              <button type="button" class="preset-img-btn" data-url="https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500&auto=format&fit=crop&q=80">👟 Sapatinho</button>
-              <button type="button" class="preset-img-btn" data-url="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500&auto=format&fit=crop&q=80">🧸 Brinquedo</button>
-            </div>
+            <span style="font-size: 10px; color: var(--text-muted);">Deixe em branco para usar o desenho do tema (👗 roupa, 👟 sapato, 🧸 brinquedo).</span>
           </div>
         </div>
 
@@ -834,7 +828,7 @@
   <script src="js/config.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const GIFTS_STORAGE_KEY = "isadora_gifts_list";
+      const GIFTS_STORAGE_KEY = "isadora_gifts_list_v2";
       const RSVP_STORAGE_KEY = "isadora_rsvp_list";
       const ADMIN_PASS = window.CONVITE_CONFIG?.admin?.senha || "isadora1ano";
 
@@ -1280,6 +1274,21 @@
           .replace(/'/g, "&#39;");
       }
 
+      // Mesmo criterio da pagina publica: sem foto propria, o presente
+      // aparece com o desenho do tema em vez de uma imagem de banco.
+      const EMOJIS_PRESENTE = [
+        [/roup|vestido|body|macac|pijam/i, "👗"],
+        [/sapat|calcad|calçad|tenis|tênis|sandal|sandál/i, "👟"],
+        [/brinq|boneca|urso|pelucia|pelúcia|jogo/i, "🧸"],
+        [/livro|hist/i, "📚"],
+      ];
+
+      function emojiDoPresente(gift) {
+        const alvo = `${gift.categoria || ""} ${gift.titulo || ""}`;
+        const achado = EMOJIS_PRESENTE.find(([re]) => re.test(alvo));
+        return achado ? achado[1] : "🎁";
+      }
+
       // Um presente pode ter varios compradores. Cai no campo antigo de
       // reserva unica quando a API nao devolveu a lista.
       function listarCompradores(gift) {
@@ -1345,7 +1354,9 @@
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td data-label="">
-              <img src="${gift.imagem || ''}" alt="Foto" style="width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1.5px solid #cbd5e1;" onerror="this.src='https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=100';">
+              ${gift.imagem
+                ? `<img src="${escaparHtml(gift.imagem)}" alt="Foto de ${escaparHtml(gift.titulo || '')}" style="width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1.5px solid #cbd5e1;">`
+                : `<span title="Desenho do tema" style="width: 44px; height: 44px; border-radius: 8px; border: 1.5px solid #cbd5e1; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; background: #f8fafc;">${emojiDoPresente(gift)}</span>`}
             </td>
             <td data-label="Presente">
               <strong style="color: var(--text-primary); font-size: 13px;">${gift.titulo}</strong>
@@ -1440,13 +1451,6 @@
         if (e.target === modalGift) modalGift.classList.remove("active");
       });
 
-      // Presets rápidos de imagem
-      document.querySelectorAll(".preset-img-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.getElementById("giftImageInput").value = btn.dataset.url;
-        });
-      });
-
       formGiftSave.addEventListener("submit", (e) => {
         e.preventDefault();
         const gifts = getGiftsData();
@@ -1458,7 +1462,7 @@
           titulo: document.getElementById("giftTitleInput").value.trim(),
           categoria: document.getElementById("giftCategoryInput").value,
           tipo: type,
-          imagem: document.getElementById("giftImageInput").value.trim() || "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500",
+          imagem: document.getElementById("giftImageInput").value.trim(),
           linkLoja: document.getElementById("giftStoreLinkInput").value.trim(),
           descricao: document.getElementById("giftDescInput").value.trim()
         };

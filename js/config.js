@@ -84,117 +84,38 @@ const CONVITE_CONFIG = {
       },
       {
         titulo: "🧸 Brinquedos Educativos",
-        descricao: "Para fase de 1 aninho: blocos de encaixar, livrinhos interativos de banho/som, xilofone ou chocalhos musicais, brinquedos sensoriais."
-      },
-      {
-        titulo: "🍼 Fraldinhas & Cuidados",
-        descricao: "Fraldas descartáveis tamanho G, toalhinhas umedecidas suaves e produtinhos cheirosos para bebê."
+        descricao: "Para a fase de 1 aninho: blocos de encaixar, livrinhos interativos, instrumentos musicais e brinquedos sensoriais."
       }
     ],
-    // Catálogo de Presentes (Rachar Cotas ou Escolher/Reservar Pessoalmente)
+    // Sugestoes de presente. Sem link de loja e sem Pix: a pagina so sugere.
     itens: [
-      // Presentes Coletivos / Rachar Valor (Cotas / Vaquinha)
       {
-        id: "gift-carrinho-01",
-        titulo: "Carrinho de Passeio Real Travel System",
-        descricao: "Carrinho moderno, leve e seguro para os passeios no parque e viagens da princesinha.",
-        categoria: "Passeio",
-        tipo: "rachar",
-        imagem: "https://images.unsplash.com/photo-1591088398332-8a7791972843?w=500&auto=format&fit=crop&q=80",
-        linkLoja: "https://www.amazon.com.br/s?k=carrinho+bebe+travel+system",
-        valorTotal: 800,
-        valorCota: 50,
-        arrecadado: 0,
-      },
-      {
-        id: "gift-piscina-02",
-        titulo: "Piscina de Bolinhas Mágica & Cantinho de Brincar",
-        descricao: "Espaço lúdico de estimulação sensorial com bolinhas coloridas para o quartinho.",
-        categoria: "Brinquedos",
-        tipo: "rachar",
-        imagem: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=500&auto=format&fit=crop&q=80",
-        linkLoja: "https://www.amazon.com.br/s?k=piscina+de+bolinhas+espuma+bebe",
-        valorTotal: 300,
-        valorCota: 30,
-        arrecadado: 0,
-      },
-      {
-        id: "gift-cadeirinha-03",
-        titulo: "Cadeirinha de Automóvel Super Conforto",
-        descricao: "Cadeirinha de segurança para o carro acompanhar o crescimento dos próximos anos.",
-        categoria: "Passeio",
-        tipo: "rachar",
-        imagem: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&auto=format&fit=crop&q=80",
-        linkLoja: "https://www.amazon.com.br/s?k=cadeira+auto+bebe+isofix",
-        valorTotal: 650,
-        valorCota: 50,
-        arrecadado: 0,
-      },
-
-      // Presentes Pessoais (Escolher, Comprar e Levar Presencialmente)
-      {
-        id: "gift-vestido-04",
-        titulo: "Vestidinho Temático Branca de Neve (2/3 anos)",
-        descricao: "Vestidinho de festa com corpete azul real e saia amarela, bem levinho para comemorar.",
+        id: "sug-roupa",
+        titulo: "Roupinha",
+        descricao: "Tamanho 2/3 anos. Vestidinhos, conjuntos leves, macaquinhos e pijaminhas fresquinhos.",
         categoria: "Roupinhas",
         tipo: "pessoal",
-        imagem: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=500&auto=format&fit=crop&q=80",
-        linkLoja: "https://www.amazon.com.br/s?k=vestido+infantil+branca+de+neve+2+3+anos",
+        imagem: "",
         status: "disponivel",
         reservadoPor: null
       },
       {
-        id: "gift-sapatinho-05",
-        titulo: "Sapatilha de Verniz Vermelha Real (Nº 21/22)",
-        descricao: "Sapatilha macia com fecho fácil, perfeita para combinar com o vestido de princesa.",
+        id: "sug-sapato",
+        titulo: "Sapatinho",
+        descricao: "Tamanho 21 ou 22. Sandalinhas macias, tênis de velcro e sapatilhas confortáveis.",
         categoria: "Sapatinhos",
         tipo: "pessoal",
-        imagem: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500&auto=format&fit=crop&q=80",
-        linkLoja: "https://www.amazon.com.br/s?k=sapatilha+infantil+vermelha+21+22",
+        imagem: "",
         status: "disponivel",
         reservadoPor: null
       },
       {
-        id: "gift-brinquedo-06",
-        titulo: "Xilofone & Kit Musical Sensorial de Madeira",
-        descricao: "Instrumentos musicais coloridos educativos para despertar a alegria e ritmo da Isa.",
+        id: "sug-brinquedo",
+        titulo: "Brinquedos",
+        descricao: "Para a fase de 1 aninho: blocos de encaixar, livrinhos interativos, instrumentos musicais e brinquedos sensoriais.",
         categoria: "Brinquedos",
         tipo: "pessoal",
-        imagem: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500&auto=format&fit=crop&q=80",
-        linkLoja: "https://www.amazon.com.br/s?k=xilofone+infantil+madeira+bebe",
-        status: "disponivel",
-        reservadoPor: null
-      },
-      {
-        id: "gift-torre-07",
-        titulo: "Torre de Encaixe & Cubos Didáticos Montessori",
-        descricao: "Brinquedo de coordenação motora com formas geométricas e cores vivas.",
-        categoria: "Brinquedos",
-        tipo: "pessoal",
-        imagem: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=500&auto=format&fit=crop&q=80",
-        linkLoja: "https://www.amazon.com.br/s?k=brinquedo+encaixe+madeira+1+ano",
-        status: "disponivel",
-        reservadoPor: null
-      },
-      {
-        id: "gift-livro-08",
-        titulo: "Livrinhos Interativos de Toque e Sons Disney",
-        descricao: "Coleção de livrinhos cartonados e laváveis com texturas dos bichinhos da floresta.",
-        categoria: "Brinquedos",
-        tipo: "pessoal",
-        imagem: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&auto=format&fit=crop&q=80",
-        linkLoja: "https://www.amazon.com.br/s?k=livro+interativo+bebe+toque+som",
-        status: "disponivel",
-        reservadoPor: null
-      },
-      {
-        id: "gift-fraldas-09",
-        titulo: "Kit Fraldas Pampers Premium Care G + Toalhinhas",
-        descricao: "Pacotão de fraldas tamanho G e lencinhos hipoalergênicos para o dia a dia.",
-        categoria: "Cuidados",
-        tipo: "pessoal",
-        imagem: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=500&auto=format&fit=crop&q=80",
-        linkLoja: "https://www.amazon.com.br/s?k=fralda+pampers+premium+care+g",
+        imagem: "",
         status: "disponivel",
         reservadoPor: null
       }

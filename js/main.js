@@ -77,6 +77,23 @@ function initIntroExperience() {
     });
   }
 
+  // Faz o quadro acompanhar a proporção real do vídeo. Sem isso o quadro fica
+  // travado em 16/9 e um vídeo vertical aparece como uma tira entre barras
+  // pretas. Como o admin pode trocar o arquivo, lemos do próprio vídeo.
+  if (introVideo) {
+    const ajustarProporcaoVideo = () => {
+      const { videoWidth: w, videoHeight: h } = introVideo;
+      if (!w || !h) return;
+      const frame = introVideo.closest(".video-frame-royal");
+      if (!frame) return;
+      frame.style.setProperty("--video-aspect", `${w} / ${h}`);
+      // Vídeo em pé não deve esticar até a largura de um widescreen.
+      frame.style.setProperty("--video-max-width", h > w ? "min(92vw, 460px)" : "720px");
+    };
+    introVideo.addEventListener("loadedmetadata", ajustarProporcaoVideo);
+    if (introVideo.readyState >= 1) ajustarProporcaoVideo();
+  }
+
   // Atualização do contador do vídeo
   if (introVideo && videoTimerTag) {
     introVideo.addEventListener("timeupdate", () => {

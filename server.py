@@ -35,6 +35,11 @@ _load_dotenv()
 DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
 _DB_WARNED = False
 
+# Video do convite: o admin sobe um arquivo novo e ele substitui este.
+VIDEO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'video')
+VIDEO_NAME = 'convite-video.mp4'
+MAX_VIDEO_BYTES = 120 * 1024 * 1024
+
 
 def _parse_database_url(url):
     """Converte postgresql://user:senha@host:porta/banco nos kwargs do pg8000."""
@@ -99,9 +104,90 @@ class ConviteHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(response)
 
+    def _check_admin(self):
+        """Confere a senha do admin enviada no cabecalho X-Admin-Password."""
+        sent = self.headers.get('X-Admin-Password', '')
+        db = get_db()
+        expected = None
+        if db:
+            try:
+                rows = db.run("SELECT admin_password FROM public.event_info WHERE id = 'main';")
+                if rows:
+                    expected = rows[0][0]
+                db.close()
+            except Exception as e:
+                print("[Admin Check Error]", e)
+        if not expected:
+            return False
+        return sent == expected
+
+    def _handle_video_upload(self, content_length):
+        """Substitui assets/video/convite-video.mp4 pelo arquivo enviado.
+
+        Corpo da requisicao = bytes do video. Senha vai no X-Admin-Password.
+        Grava num arquivo temporario e so entao troca o definitivo, para um
+        upload interrompido nao deixar o convite sem video.
+        """
+        if not self._check_admin():
+            # Drena o corpo para nao sujar a proxima requisicao na mesma conexao.
+            self._drain(content_length)
+            return self.send_json(401, {"success": False, "error": "Senha de admin invalida."})
+
+        if content_length <= 0:
+            return self.send_json(400, {"success": False, "error": "Envio vazio."})
+        if content_length > MAX_VIDEO_BYTES:
+            self._drain(content_length)
+            return self.send_json(413, {
+                "success": False,
+                "error": "Video acima de %d MB." % (MAX_VIDEO_BYTES // (1024 * 1024))
+            })
+
+        destino = os.path.join(VIDEO_DIR, VIDEO_NAME)
+        temporario = destino + '.parcial'
+        try:
+            os.makedirs(VIDEO_DIR, exist_ok=True)
+            restante = content_length
+            with open(temporario, 'wb') as saida:
+                while restante > 0:
+                    pedaco = self.rfile.read(min(1024 * 256, restante))
+                    if not pedaco:
+                        raise IOError("Conexao interrompida durante o envio.")
+                    saida.write(pedaco)
+                    restante -= len(pedaco)
+            os.replace(temporario, destino)
+        except Exception as e:
+            if os.path.exists(temporario):
+                try:
+                    os.remove(temporario)
+                except OSError:
+                    pass
+            print("[Video Upload Error]", e)
+            return self.send_json(500, {"success": False, "error": str(e)})
+
+        return self.send_json(200, {
+            "success": True,
+            "url": 'assets/video/' + VIDEO_NAME,
+            "bytes": content_length
+        })
+
+    def _drain(self, content_length):
+        """Le e descarta o corpo de uma requisicao recusada."""
+        restante = content_length
+        while restante > 0:
+            pedaco = self.rfile.read(min(1024 * 256, restante))
+            if not pedaco:
+                break
+            restante -= len(pedaco)
+
     def do_POST(self):
         parsed = urlparse(self.path)
         content_length = int(self.headers.get('Content-Length', 0))
+
+        # Troca do video do convite (admin). Tratado antes de tudo porque o
+        # corpo e binario e nao sobrevive ao decode utf-8 abaixo.
+        if parsed.path == '/api/video':
+            return self._handle_video_upload(content_length)
+
         post_data = self.rfile.read(content_length).decode('utf-8') if content_length > 0 else '{}'
 
         try:
@@ -156,25 +242,45 @@ class ConviteHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
 
         # 3. Reserva de Presente Unitário
         elif parsed.path == '/api/gifts/reserve':
+            gift_id = data.get('giftId', '').strip()
+            name = data.get('nome', '').strip()
+            phone = data.get('telefone', '').strip()
+            today = data.get('data', '')
+
+            if not gift_id or not name:
+                return self.send_json(400, {"success": False, "error": "Informe o presente e o seu nome."})
+
             db = get_db()
-            if db:
-                try:
-                    gift_id = data.get('giftId', '').strip()
-                    name = data.get('nome', '').strip()
-                    phone = data.get('telefone', '').strip()
-                    today = data.get('data', '')
-                    db.run(
-                        "INSERT INTO public.gift_reservations (gift_id, guest_name, guest_phone, status) VALUES (:gift_id, :name, :phone, 'reservado')",
-                        gift_id=gift_id, name=name, phone=phone
-                    )
-                    db.run(
-                        "UPDATE public.gifts SET status = 'reservado', reservado_nome = :name, reservado_telefone = :phone, reservado_data = :today, updated_at = NOW() WHERE id = :gift_id",
-                        name=name, phone=phone, today=today, gift_id=gift_id
-                    )
-                    db.close()
-                except Exception as e:
-                    print("[Gift Reservation Error]", e)
-            return self.send_json(200, {"success": True, "saved": "database"})
+            if not db:
+                return self.send_json(503, {"success": False, "error": "Banco indisponivel no momento."})
+
+            try:
+                # Varias pessoas podem levar o mesmo presente, entao cada
+                # confirmacao vira uma linha propria em vez de sobrescrever a
+                # anterior. gifts.reservado_* guarda so a confirmacao mais
+                # recente, para compatibilidade com quem ja lia esse campo.
+                db.run(
+                    "INSERT INTO public.gift_reservations (gift_id, guest_name, guest_phone, status) VALUES (:gift_id, :name, :phone, 'reservado')",
+                    gift_id=gift_id, name=name, phone=phone
+                )
+                db.run(
+                    "UPDATE public.gifts SET status = 'reservado', reservado_nome = :name, reservado_telefone = :phone, reservado_data = :today, updated_at = NOW() WHERE id = :gift_id",
+                    name=name, phone=phone, today=today, gift_id=gift_id
+                )
+                rows = db.run(
+                    "SELECT id, guest_name, guest_phone, created_at FROM public.gift_reservations WHERE gift_id = :gift_id ORDER BY created_at ASC;",
+                    gift_id=gift_id
+                )
+                compradores = [
+                    {"id": str(r[0]), "nome": r[1], "telefone": r[2],
+                     "data": r[3].isoformat() if r[3] else None}
+                    for r in rows
+                ]
+                db.close()
+                return self.send_json(200, {"success": True, "saved": "database", "compradores": compradores})
+            except Exception as e:
+                print("[Gift Reservation Error]", e)
+                return self.send_json(500, {"success": False, "error": str(e)})
 
         # 4. Criar ou Atualizar Presente (Admin)
         elif parsed.path == '/api/gifts':
@@ -364,6 +470,18 @@ class ConviteHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
                             "comprovante": c[5]
                         })
 
+                    # Quem ja confirmou que vai levar cada presente. Mais de uma
+                    # pessoa pode confirmar o mesmo item, entao e uma lista.
+                    res_rows = db.run("SELECT id, gift_id, guest_name, guest_phone, created_at FROM public.gift_reservations ORDER BY created_at ASC;")
+                    res_map = {}
+                    for r in res_rows:
+                        res_map.setdefault(r[1], []).append({
+                            "id": str(r[0]),
+                            "nome": r[2],
+                            "telefone": r[3],
+                            "data": r[4].isoformat() if r[4] else None
+                        })
+
                     items = [
                         {
                             "id": r[0],
@@ -382,6 +500,7 @@ class ConviteHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
                                 "telefone": r[12],
                                 "data": r[13]
                             } if r[11] else None,
+                            "compradores": res_map.get(r[0], []),
                             "contribuicoes": contrib_map.get(r[0], [])
                         }
                         for r in rows
@@ -452,6 +571,24 @@ class ConviteHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_DELETE(self):
         parsed = urlparse(self.path)
+
+        # Remover a confirmacao de compra de um convidado (correcao pelo admin).
+        # Vem antes de /api/gifts porque aquele teste usa startswith.
+        if parsed.path == '/api/gifts/reserve':
+            res_id = parse_qs(parsed.query).get('id', [None])[0]
+            if not res_id:
+                return self.send_json(400, {"success": False, "error": "Informe o id da confirmacao."})
+            db = get_db()
+            if not db:
+                return self.send_json(503, {"success": False, "error": "Banco indisponivel no momento."})
+            try:
+                db.run("DELETE FROM public.gift_reservations WHERE id = CAST(:id AS uuid)", id=res_id)
+                db.close()
+                return self.send_json(200, {"success": True, "deleted": res_id})
+            except Exception as e:
+                print("[Reservation Delete Error]", e)
+                return self.send_json(500, {"success": False, "error": str(e)})
+
         if parsed.path.startswith('/api/gifts'):
             query = parse_qs(parsed.query)
             gift_id = query.get('id', [None])[0]

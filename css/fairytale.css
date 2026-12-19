@@ -1143,3 +1143,17 @@ img {
     padding: 0 4px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Quadro do video adaptavel
+   O quadro seguia 16/9 fixo, entao um video vertical virava uma tira entre
+   barras pretas. Agora a proporcao vem de --video-aspect, que js/main.js
+   define a partir das dimensoes reais do arquivo no evento loadedmetadata.
+   Assim vale tanto para o video atual quanto para outro que o admin suba.
+   --------------------------------------------------------------------------- */
+.video-frame-royal {
+  aspect-ratio: var(--video-aspect, 16 / 9);
+  max-width: min(100%, var(--video-max-width, 720px));
+  max-height: 100%;
+  margin-inline: auto;
+}

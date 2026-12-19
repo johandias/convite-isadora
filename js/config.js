@@ -213,7 +213,7 @@ const CONVITE_CONFIG = {
 
   // Vídeo de Abertura
   video: {
-    arquivo: "convite-video.mp4",
+    arquivo: "assets/video/convite-video.mp4",
     poster: "assets/video-poster.jpg",
     titulo: "O Convite Real da Princesa Isadora",
     duracaoSegundos: 8

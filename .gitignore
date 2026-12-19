@@ -25,3 +25,8 @@ node_modules/
 __pycache__/
 *.pyc
 
+
+# Videos antigos, fora de uso desde a troca para assets/video/convite-video.mp4
+/convite-video.mp4
+/video_final_isadora.mp4
+"WhatsApp Video*.mp4"

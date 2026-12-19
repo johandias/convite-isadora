@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css?v=1">
+  <link rel="stylesheet" href="css/theme.css?v=1">
 </head>
 <body>
 
@@ -52,7 +53,7 @@
         <div class="location-item">
           <div class="location-item-icon">🏰</div>
           <div class="location-item-content">
-            <h4 id="venueName">Rua Mato Grosso, 308</h4>
+            <h3 id="venueName">Rua Mato Grosso, 308</h3>
             <p id="venueAddress">Monte Castelo</p>
             <p id="venueCity">Campina Grande - PB</p>
           </div>
@@ -61,7 +62,7 @@
         <div class="location-item">
           <div class="location-item-icon">📅</div>
           <div class="location-item-content">
-            <h4>Data & Horário</h4>
+            <h3>Data & Horário</h3>
             <p><strong>17 de Janeiro (Domingo) às 16:30 horas</strong></p>
           </div>
         </div>
@@ -69,8 +70,8 @@
         <div class="location-item">
           <div class="location-item-icon">🚗</div>
           <div class="location-item-content">
-            <h4>Estacionamento & Recepção</h4>
-            <p id="venueReference">Fácil estacionamento no local. Recepção com carinho a partir das 19h!</p>
+            <h3>Estacionamento & Recepção</h3>
+            <p id="venueReference">Fácil estacionamento no local. Recebemos vocês a partir das 16:30.</p>
           </div>
         </div>
       </div>
@@ -102,19 +103,17 @@
       </div>
 
       <!-- Calendário e Lembrete -->
-      <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 18px; padding: 18px; text-align: center;">
-        <h4 style="color: #ffd700; font-family: 'Cinzel', serif; font-size: 15px; margin-bottom: 8px;">
-          📅 Não se Esqueça da Nossa Festa!
-        </h4>
-        <p style="font-size: 13px; color: #e2e8f0; margin-bottom: 14px;">
-          Adicione um lembrete ao calendário do seu celular com 1 clique:
+      <div class="reminder-box">
+        <h3 class="reminder-title">📅 Não se esqueça da nossa festa</h3>
+        <p class="reminder-text">
+          Adicione um lembrete no calendário do seu celular com um toque:
         </p>
-        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-          <button id="btnGoogleCalendar" class="btn-magic-tool" style="font-size: 12px; padding: 8px 16px;">
-            <span>🗓️</span> Google Agenda
+        <div class="reminder-actions">
+          <button id="btnGoogleCalendar" class="btn-magic-tool">
+            <span aria-hidden="true">🗓️</span> Google Agenda
           </button>
-          <button id="btnDownloadIcal" class="btn-magic-tool" style="font-size: 12px; padding: 8px 16px;">
-            <span>🍏</span> Baixar Calendário (.ics)
+          <button id="btnDownloadIcal" class="btn-magic-tool">
+            <span aria-hidden="true">🍏</span> Baixar (.ics)
           </button>
         </div>
       </div>
@@ -138,7 +137,7 @@
       function applyLocationData(loc) {
         if (!loc) return;
         if (loc.nome) document.getElementById("venueName").textContent = loc.nome;
-        const addrPart = loc.endereco ? (loc.bairro ? `${loc.endereco} - ${loc.bairro}` : loc.endereco) : '';
+        const addrPart = loc.bairro || loc.endereco || '';
         if (addrPart) document.getElementById("venueAddress").textContent = addrPart;
         const cityPart = loc.cidade ? (loc.estado ? `${loc.cidade} - ${loc.estado}` : loc.cidade) : '';
         if (cityPart) document.getElementById("venueCity").textContent = cityPart;

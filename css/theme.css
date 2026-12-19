@@ -1,0 +1,873 @@
+/**
+ * ============================================================================
+ * CAMADA DE TEMA — "Papel de conto ao amanhecer"
+ * ----------------------------------------------------------------------------
+ * Carregada por ultimo em todas as paginas. O mundo visual continua o mesmo
+ * conto de fadas, mas executado com calma: papel marfim, muito ar, ouro apenas
+ * como fio, e um unico vermelho reservado para acao.
+ *
+ * Regra ao editar: cor nova entra como token aqui, nunca solta no HTML.
+ * ============================================================================
+ */
+
+:root {
+  /* Papel ------------------------------------------------------------------ */
+  --paper: #fffaf2;
+  --paper-deep: #fdf0dd;
+  --surface: #ffffff;
+  --surface-soft: #fffaf1;
+
+  /* Tinta (marrom quente: combina com o papel melhor que cinza azulado) ----- */
+  --ink: #3a2a1e;
+  --ink-soft: #6c5544;
+  --ink-faint: #80664f;   /* 5.1:1 no papel: serve de placeholder legivel */
+
+  /* Acao ------------------------------------------------------------------- */
+  --berry: #d2283f;
+  --berry-deep: #a81b2e;
+  --berry-wash: #fdeef0;
+
+  /* Apoio ------------------------------------------------------------------ */
+  --sky: #3a6ab0;
+  --leaf: #4f8450;
+  --gold-line: #ecd6ae;
+  --gold-ink: #a97f33;
+
+  /* Forma ------------------------------------------------------------------ */
+  --r-card: 28px;
+  --r-row: 18px;
+  --r-pill: 999px;
+
+  --shadow-card: 0 18px 40px -22px rgba(88, 56, 26, 0.45), 0 2px 6px -2px rgba(88, 56, 26, 0.10);
+  --shadow-raise: 0 10px 22px -12px rgba(88, 56, 26, 0.45);
+  --shadow-press: 0 4px 10px -6px rgba(88, 56, 26, 0.5);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===========================================================================
+ * 1. Papel: o fundo deixa de competir com o conteudo
+ * =========================================================================== */
+
+body {
+  background-color: var(--paper);
+  /* Mesmas macazinhas do mundo original, agora discretas o bastante para
+     funcionarem como textura de papel e nao como estampa. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M30 28 L31.1 31.2 L34.4 31.9 L31.8 34.1 L32.5 37.4 L30 35.5 L27.5 37.4 L28.2 34.1 L25.6 31.9 L28.9 31.2 Z' fill='%23b08a42' fill-opacity='0.09'/%3E%3Cpath d='M110 96 L110.9 98.6 L113.6 99.2 L111.5 101 L112 103.7 L110 102.2 L108 103.7 L108.5 101 L106.4 99.2 L109.1 98.6 Z' fill='%23b08a42' fill-opacity='0.07'/%3E%3Cg transform='translate(100,30)'%3E%3Ccircle cx='7' cy='7' r='2.4' fill='%23b08a42' fill-opacity='0.08'/%3E%3Ccircle cx='7' cy='3.4' r='1.8' fill='%23b08a42' fill-opacity='0.055'/%3E%3Ccircle cx='10.6' cy='7' r='1.8' fill='%23b08a42' fill-opacity='0.055'/%3E%3Ccircle cx='7' cy='10.6' r='1.8' fill='%23b08a42' fill-opacity='0.055'/%3E%3Ccircle cx='3.4' cy='7' r='1.8' fill='%23b08a42' fill-opacity='0.055'/%3E%3C/g%3E%3Cg transform='translate(24,100)'%3E%3Ccircle cx='6' cy='6' r='2' fill='%23b08a42' fill-opacity='0.06'/%3E%3Ccircle cx='6' cy='3' r='1.5' fill='%23b08a42' fill-opacity='0.045'/%3E%3Ccircle cx='9' cy='6' r='1.5' fill='%23b08a42' fill-opacity='0.045'/%3E%3Ccircle cx='6' cy='9' r='1.5' fill='%23b08a42' fill-opacity='0.045'/%3E%3Ccircle cx='3' cy='6' r='1.5' fill='%23b08a42' fill-opacity='0.045'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fffcf7 0%, #fffaf2 45%, #fdf1e1 100%);
+  background-size: 150px 150px, 100% 100%;
+  color: var(--ink);
+  /* A pagina nunca deve rolar de lado num celular. */
+  overflow-x: hidden;
+}
+
+/* Os raios de sol ficavam fortes demais sobre o papel claro. */
+.sunbeams-bg {
+  opacity: 0.35;
+}
+
+/* ===========================================================================
+ * 2. Superficies do navegador: selecao, cursor, foco e barra de rolagem
+ *    Sao as partes que nao desenhamos e que denunciam uma pagina montada.
+ * =========================================================================== */
+
+::selection {
+  background: #f7d9b0;
+  color: var(--ink);
+}
+
+body {
+  caret-color: var(--berry);
+  accent-color: var(--berry);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--berry);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e3cdab transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e8d4b4;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: var(--r-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d8bd93;
+  background-clip: content-box;
+}
+
+/* ===========================================================================
+ * 3. Barra de navegacao: de azul-marinho opaco para papel translucido
+ * =========================================================================== */
+
+.top-nav-bar {
+  background: rgba(255, 250, 242, 0.88);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid var(--gold-line);
+  box-shadow: 0 6px 20px -16px rgba(88, 56, 26, 0.7);
+}
+
+.brand-crest,
+.brand-crest-text {
+  color: var(--ink);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: none;
+}
+
+.floating-action-btn {
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 2px 6px -3px rgba(88, 56, 26, 0.4);
+  text-shadow: none;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+
+/* O estilo antigo pintava o fundo de vermelho no hover e deixava a letra
+   escura: 3:1. Ou troca o par inteiro, ou nenhum dos dois. */
+.floating-action-btn:hover {
+  background: var(--berry);
+  border-color: var(--berry);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-raise);
+}
+
+.btn-skip-video:hover {
+  background: var(--berry);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.floating-action-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-press);
+}
+
+/* Em telas estreitas a barra nao cabe e os atalhos da direita ficavam
+   cortados. O "voltar" perde a palavra, nao o significado: a seta no canto
+   superior esquerdo ja diz o que faz, e o nome continua para leitores de tela. */
+@media (max-width: 430px) {
+  .brand-crest-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .brand-crest {
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+    font-size: 19px;
+  }
+
+  .floating-action-btn {
+    padding: 9px 13px;
+    font-size: 12.5px;
+  }
+}
+
+/* ===========================================================================
+ * 4. Folha de papel: o contentor padrao das paginas internas
+ * =========================================================================== */
+
+.page-shell {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 18px 16px 40px;
+}
+
+.paper-card,
+.subpage-card {
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  padding: 32px 22px 28px;
+}
+
+/* Um unico momento de entrada, do visivel para o visivel. */
+.paper-card {
+  animation: paperRise 0.7s var(--ease-out) both;
+}
+
+@keyframes paperRise {
+  from { opacity: 0.4; transform: translateY(14px); }
+  to   { opacity: 1;   transform: translateY(0); }
+}
+
+.paper-head {
+  text-align: center;
+  /* Mais ar depois do cabecalho do que dentro dele. */
+  margin-bottom: 30px;
+}
+
+.paper-ornament {
+  display: block;
+  font-size: 34px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.paper-title,
+.subpage-title {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-weight: 700;
+  font-size: clamp(27px, 7.4vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  color: var(--berry-deep);
+  text-wrap: balance;
+  text-shadow: none;
+  margin: 0;
+}
+
+.paper-lead {
+  margin: 12px auto 0;
+  max-width: 34rem;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.paper-lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.paper-note {
+  margin-top: 22px;
+  padding: 14px 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-row);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.paper-cta {
+  margin-top: 22px;
+  width: 100%;
+}
+
+/* ===========================================================================
+ * 5. Lista de tamanhos: linhas, nao caixas dentro de caixas
+ * =========================================================================== */
+
+.size-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.size-row {
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px 13px 13px;
+  background: var(--surface-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-row);
+}
+
+.size-row-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  line-height: 1;
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+}
+
+.size-row-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.size-row-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--berry-deep);
+  text-align: right;
+  line-height: 1.3;
+}
+
+/* ===========================================================================
+ * 6. Botoes
+ * =========================================================================== */
+
+.btn-primary,
+.btn-submit-action,
+.btn-route {
+  background: var(--berry);
+  background-image: none;
+  color: #fff;
+  border: none;
+  border-radius: var(--r-pill);
+  font-family: 'Poppins', sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  text-shadow: none;
+  min-height: 52px;
+  padding: 14px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -14px rgba(168, 27, 46, 0.95), 0 2px 5px -2px rgba(88, 56, 26, 0.3);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
+}
+
+.btn-primary:hover,
+.btn-submit-action:hover,
+.btn-route:hover {
+  background: var(--berry-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -16px rgba(168, 27, 46, 0.95), 0 3px 8px -3px rgba(88, 56, 26, 0.35);
+}
+
+.btn-primary:active,
+.btn-submit-action:active,
+.btn-route:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-press);
+}
+
+/* Um link nunca deve chegar sublinhado dentro de um botao. */
+a.btn-primary,
+a.btn-submit-action,
+a.btn-route {
+  text-decoration: none;
+}
+
+/* Secundario: mesma forma, peso menor. */
+.btn-secondary {
+  background: var(--surface);
+  color: var(--sky);
+  border: 1px solid #c8d8ee;
+  box-shadow: 0 4px 12px -8px rgba(58, 106, 176, 0.8);
+}
+
+.btn-secondary:hover {
+  background: #f4f8fd;
+  color: #2d568f;
+  border-color: #a9c4e4;
+  box-shadow: 0 10px 20px -14px rgba(58, 106, 176, 0.9);
+}
+
+/* Discreto: para sair sem disputar atencao com a acao principal. */
+.btn-quiet {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--gold-line);
+  box-shadow: none;
+}
+
+.btn-quiet:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-color: #dfc69c;
+  box-shadow: none;
+}
+
+.btn-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.btn-primary:disabled,
+.btn-submit-action:disabled {
+  background: #d9c6b3;
+  color: #fffaf2;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* ===========================================================================
+ * 6b. Heroi: os botoes vivem sobre a ilustracao, entao mantêm a geometria
+ *     propria (tres em linha) e so trocam o excesso de ouro por massa solida.
+ * =========================================================================== */
+
+.hero-royal-btn {
+  background: var(--berry);
+  background-image: none;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 24px -14px rgba(60, 10, 18, 0.95), 0 2px 5px -2px rgba(60, 10, 18, 0.45);
+  text-shadow: none;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.hero-royal-btn:hover {
+  background: var(--berry-deep);
+  filter: none;
+  border-color: #ffffff;
+  box-shadow: 0 16px 30px -16px rgba(60, 10, 18, 0.95);
+}
+
+/* A marca ficava dourada sobre folhagem clara: pouco contraste.
+   Um veu escuro atras devolve a leitura sem tapar a arte. */
+.hero-royal-crest-badge {
+  color: #fff8ea;
+  text-shadow: 0 1px 10px rgba(45, 20, 8, 0.9), 0 1px 2px rgba(45, 20, 8, 0.95);
+}
+
+/* A frase cai sobre folhagem clara: sem um veu atras, o branco some. */
+.hero-magical-phrase {
+  color: #fffaf0;
+  text-shadow: 0 2px 14px rgba(45, 20, 8, 0.92), 0 1px 3px rgba(45, 20, 8, 0.95);
+}
+
+/* ===========================================================================
+ * 7. Formularios
+ * =========================================================================== */
+
+.form-label {
+  color: var(--ink-soft);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  background: var(--surface-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+  color: var(--ink);
+  font-family: 'Poppins', sans-serif;
+  box-shadow: none;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  background: var(--surface);
+  border-color: var(--berry);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--berry-wash);
+}
+
+/* Escolha de presenca: a selecionada ganha peso, nao um bloco vermelho. */
+.radio-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: 16px;
+  color: var(--ink-soft);
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.radio-card:hover {
+  border-color: #dfc69c;
+  background: var(--surface);
+}
+
+.radio-card.active {
+  background: var(--berry-wash);
+  border-color: var(--berry);
+  color: var(--berry-deep);
+  box-shadow: none;
+}
+
+.radio-card.active .radio-card-title {
+  font-weight: 700;
+}
+
+/* Contadores: fundo neutro, numero em destaque. */
+.counter-compact-row {
+  background: var(--surface-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: 16px;
+}
+
+.counter-btn-mini {
+  background: var(--surface);
+  background-image: none;
+  border: 1px solid var(--gold-line);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+.counter-btn-mini:hover {
+  background: var(--berry-wash);
+  border-color: var(--berry);
+  color: var(--berry-deep);
+}
+
+/* ===========================================================================
+ * 7b. Pagina de localizacao
+ * =========================================================================== */
+
+.location-details-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-card);
+  box-shadow: none;
+  padding: 6px 16px;
+}
+
+.location-item {
+  border-bottom: 1px solid var(--gold-line);
+  padding: 16px 0;
+  gap: 14px;
+}
+
+.location-item:last-child {
+  border-bottom: none;
+}
+
+.location-item-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.location-item-content h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  margin-bottom: 3px;
+  text-shadow: none;
+}
+
+.location-item-content p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.location-item-content p strong {
+  color: var(--ink);
+}
+
+/* Rotas: tres atalhos de igual peso, em linha e sem disco vermelho. */
+.routes-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0 12px;
+}
+
+.btn-route {
+  flex-direction: column;
+  gap: 6px;
+  min-height: 86px;
+  padding: 14px 8px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--gold-line);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: 0 6px 16px -12px rgba(88, 56, 26, 0.8);
+}
+
+.btn-route:hover {
+  background: var(--berry-wash);
+  border-color: var(--berry);
+  color: var(--berry-deep);
+  box-shadow: var(--shadow-raise);
+}
+
+.map-frame-wrapper {
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-card);
+  box-shadow: none;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.reminder-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-card);
+  padding: 20px 18px;
+  text-align: center;
+}
+
+.reminder-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.reminder-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.reminder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-magic-tool {
+  background: var(--surface);
+  background-image: none;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-shadow: none;
+  box-shadow: none;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.btn-magic-tool:hover {
+  background: var(--berry-wash);
+  border-color: var(--berry);
+  color: var(--berry-deep);
+}
+
+/* ===========================================================================
+ * 7c. Painel dos pais
+ *     Modo de operacao: aqui a ambicao e precisao, nao expressao.
+ * =========================================================================== */
+
+.admin-nav-tabs {
+  border-bottom: 1px solid var(--gold-line);
+  gap: 6px;
+  padding-bottom: 10px;
+}
+
+.admin-tab-btn {
+  /* Era #e2e8f0, sobra de tema escuro: sumia no painel claro. */
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-soft);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  min-height: 42px;
+  border-radius: 12px;
+}
+
+.admin-tab-btn:hover {
+  background: var(--surface-soft);
+  border-color: var(--gold-line);
+  color: var(--ink);
+}
+
+.admin-tab-btn.active {
+  background: var(--berry-wash);
+  border-color: var(--berry);
+  color: var(--berry-deep);
+  box-shadow: none;
+}
+
+.stat-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: 18px;
+}
+
+.stat-number {
+  color: var(--berry-deep);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat-label {
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.table-container {
+  border: 1px solid var(--gold-line);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+.btn-toolbar {
+  font-size: 13.5px;
+  min-height: 44px;
+  padding: 10px 18px;
+}
+
+/* "Restaurar padroes" apaga o catalogo: nao deve gritar como a acao
+   principal nem parecer igual a ela. */
+.btn-toolbar-quiet {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--gold-line);
+  box-shadow: none;
+}
+
+.btn-toolbar-quiet:hover {
+  background: var(--berry-wash);
+  color: var(--berry-deep);
+  border-color: var(--berry);
+  box-shadow: none;
+}
+
+.admin-thumb {
+  border: 1px solid var(--gold-line);
+}
+
+/* ===========================================================================
+ * 8. Rodape
+ * =========================================================================== */
+
+.royal-footer {
+  margin-top: 28px;
+  padding: 0 16px 34px;
+  text-align: center;
+  background: none;
+  border: none;
+}
+
+.royal-footer a {
+  /* Alvo de toque confortavel: o link do rodape e o caminho de volta. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration-color: var(--gold-line);
+  text-underline-offset: 4px;
+}
+
+.royal-footer a:hover {
+  color: var(--berry-deep);
+  text-decoration-color: currentColor;
+}
+
+.footer-admin-line {
+  margin-top: 8px;
+}
+
+.footer-admin-line a {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+
+/* ===========================================================================
+ * 8b. Piso de legibilidade
+ *     Varias telas herdaram rotulos de 10px, pequenos demais para ler de
+ *     pe, com o celular na mao, num salao de festa.
+ * =========================================================================== */
+
+.form-label,
+.stat-label,
+.radio-card-title,
+.gift-card-category,
+.subpage-intro-text,
+.counter-compact-row span,
+.admin-tab-btn {
+  font-size: max(12px, 0.75rem);
+}
+
+.intro-datetime-sub,
+.hero-pill-action,
+.book-btn-label {
+  font-size: max(11.5px, 0.72rem);
+}
+
+/* ===========================================================================
+ * 9. Movimento reduzido
+ * =========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-card {
+    animation: none;
+  }
+
+  .btn-primary,
+  .btn-submit-action,
+  .btn-route,
+  .floating-action-btn {
+    transition: none;
+  }
+
+  .btn-primary:hover,
+  .btn-submit-action:hover,
+  .btn-route:hover,
+  .floating-action-btn:hover {
+    transform: none;
+  }
+}

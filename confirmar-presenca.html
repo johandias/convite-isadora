@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css?v=1">
+  <link rel="stylesheet" href="css/theme.css?v=1">
   <style>
     /* Otimização Específica para Tela Única Mobile Sem Rolagem */
     html, body {
@@ -99,10 +100,7 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 6px;
-        background: #fefce8;
-        border: 1.5px solid var(--disney-yellow-bright);
-        border-radius: 14px;
-        padding: 5px 6px;
+        padding: 6px 8px;
         box-sizing: border-box;
       }
       .counter-unit-box {
@@ -117,16 +115,11 @@
         height: 44px;
         min-width: 44px;
         border-radius: 50%;
-        border: none;
-        background: var(--gradient-golden-sun);
-        color: #78350f;
-        font-size: 16px;
-        font-weight: 800;
+        font-size: 17px;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.15);
         flex-shrink: 0;
         padding: 0;
       }
@@ -315,7 +308,7 @@
         </div>
 
         <!-- Botão Único: Confirmar Presença no Site -->
-        <button type="submit" id="btnSaveRsvp" class="btn-submit-action btn-rsvp-main-action" style="background: var(--gradient-apple-red); border-color: var(--disney-yellow-bright);">
+        <button type="submit" id="btnSaveRsvp" class="btn-submit-action btn-rsvp-main-action">
           <span>👑</span> Confirmar Presença no Site
         </button>
 
@@ -344,11 +337,11 @@
         A Princesinha Isadora está dando pulinhos de alegria e te manda um beijo bem carinhoso! Ela mal pode esperar para comemorar com você! 🥰
       </p>
 
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <a href="localizacao.html" class="btn-submit-action" style="background: var(--gradient-disney-blue); font-size: 14px; min-height: 44px;">
+      <div class="btn-stack">
+        <a href="localizacao.html" class="btn-submit-action btn-secondary">
           <span>📍</span> Ver Local da Festa no Mapa
         </a>
-        <a href="index.html" class="btn-submit-action" style="background: var(--gradient-golden-sun); color: #78350f; font-size: 14px; min-height: 44px;">
+        <a href="index.html" class="btn-submit-action btn-quiet">
           <span>←</span> Voltar para o Convite
         </a>
       </div>
@@ -375,11 +368,11 @@
         Sua resposta foi registrada no site. A Princesinha Isadora vai sentir muita saudade, mas agradece de todo o coração pelo seu carinho! 💖
       </p>
 
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <a href="sugestao-presentes.html" class="btn-submit-action" style="background: var(--gradient-apple-red); font-size: 13px; min-height: 44px;">
+      <div class="btn-stack">
+        <a href="sugestao-presentes.html" class="btn-submit-action">
           <span>🎁</span> Enviar um Mimo para a Princesa
         </a>
-        <a href="index.html" class="btn-submit-action" style="background: rgba(0,0,0,0.08); color: var(--text-primary); font-size: 13px; min-height: 44px; border: 1.5px solid #cbd5e1;">
+        <a href="index.html" class="btn-submit-action btn-quiet">
           <span>←</span> Voltar para o Convite
         </a>
       </div>

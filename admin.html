@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css?v=1">
+  <link rel="stylesheet" href="css/theme.css?v=1">
   <style>
     /* Tela de Login de Proteção */
     .admin-login-screen {
@@ -37,25 +38,14 @@
       margin-bottom: 20px;
     }
     .stat-card {
-      background: #fefce8;
-      border: 2px solid var(--disney-yellow-bright);
-      border-radius: 16px;
-      padding: 14px 8px;
+      padding: 16px 10px;
       text-align: center;
     }
     .stat-number {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--disney-blue-dark);
       font-family: 'Poppins', sans-serif;
     }
     .stat-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: #78350f;
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     /* Tabelas Claras e Legíveis */
@@ -84,7 +74,7 @@
       background: #f8fafc;
       color: var(--disney-blue-dark);
       font-weight: 700;
-      font-size: 11px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       border-bottom: 2px solid #e2e8f0;
@@ -97,7 +87,7 @@
       display: inline-block;
       padding: 3px 8px;
       border-radius: 12px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -106,7 +96,7 @@
 
     .preset-img-btn {
       padding: 4px 8px;
-      font-size: 11px;
+      font-size: 12px;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
@@ -177,11 +167,11 @@
           <input type="password" id="adminPasswordInput" class="form-input" placeholder="Digite a senha..." style="text-align: center; font-size: 16px; letter-spacing: 2px;" required autofocus>
         </div>
 
-        <button type="submit" class="btn-submit-action" style="background: var(--gradient-disney-blue); font-size: 15px; min-height: 44px;">
+        <button type="submit" class="btn-submit-action" style="font-size: 15px; min-height: 44px;">
           <span>🔓</span> Acessar Painel
         </button>
 
-        <p style="font-size: 11px; color: var(--text-muted); margin-top: 14px;">
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 14px;">
           Dica de acesso: <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 6px; color: var(--disney-red); font-weight: 700;">isadora1ano</code>
         </p>
       </form>
@@ -212,7 +202,7 @@
           <span>📍</span> Local da Festa
         </button>
         <button type="button" class="admin-tab-btn" id="tabBtnSettings">
-          <span>⚙️</span> Dados & Pix
+          <span>⚙️</span> Dados do Evento
         </button>
         <button type="button" class="admin-tab-btn" id="tabBtnVideo">
           <span>🎬</span> Vídeo do Convite
@@ -234,26 +224,18 @@
             <div class="stat-label">Total Presentes</div>
           </div>
           <div class="stat-card">
-            <div class="stat-number" id="statSplitGifts">0</div>
-            <div class="stat-label">Divididos (Pix)</div>
-          </div>
-          <div class="stat-card">
             <div class="stat-number" id="statPersonalGifts">0</div>
-            <div class="stat-label">Unitários</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number" id="statSplitRaised" style="color: #16a34a;">R$ 0</div>
-            <div class="stat-label">Total Arrecadado</div>
+            <div class="stat-label">Já vão levar</div>
           </div>
         </div>
 
         <!-- Barra de Ações -->
         <div class="admin-toolbar">
           <div class="admin-toolbar-actions">
-            <button id="btnOpenNewGiftModal" class="btn-submit-action btn-toolbar" style="background: var(--gradient-apple-red);">
+            <button id="btnOpenNewGiftModal" class="btn-submit-action btn-toolbar">
               <span>➕</span> Adicionar Presente
             </button>
-            <button id="btnExportGiftsCSV" class="btn-submit-action btn-toolbar" style="background: var(--gradient-disney-blue);">
+            <button id="btnExportGiftsCSV" class="btn-submit-action btn-toolbar btn-secondary">
               <span>📥</span> Exportar CSV
             </button>
             <button id="btnResetGiftsDefault" class="btn-submit-action btn-toolbar btn-toolbar-quiet">
@@ -322,7 +304,7 @@
           <span style="font-size: 13px; font-weight: 700; color: var(--disney-blue-dark);">
             Lista de Convidados Confirmados pelo Site:
           </span>
-          <button id="btnExportCSV" class="btn-submit-action" style="background: var(--gradient-disney-blue); font-size: 12px; min-height: 44px; padding: 6px 12px;">
+          <button id="btnExportCSV" class="btn-submit-action" style="font-size: 12px; min-height: 44px; padding: 6px 12px;">
             <span>📥</span> Baixar CSV de Convidados
           </button>
         </div>
@@ -351,7 +333,7 @@
         </div>
 
         <div style="text-align: right; margin-top: 10px;">
-          <button id="btnClearData" class="btn-submit-action" style="background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; font-size: 11px; min-height: 44px; padding: 4px 10px;">
+          <button id="btnClearData" class="btn-submit-action" style="background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; font-size: 12px; min-height: 44px; padding: 4px 10px;">
             <span>🗑️</span> Limpar Lista de Presenças
           </button>
         </div>
@@ -415,7 +397,7 @@
               <h4 style="font-size: 13px; color: var(--disney-blue-dark); font-weight: 700; margin-bottom: 4px;">
                 🚀 Links Diretos de Aplicativos & GPS
               </h4>
-              <p style="font-size: 11px; color: var(--text-muted);">
+              <p style="font-size: 12px; color: var(--text-muted);">
                 Os convidados poderão abrir esses links com 1 clique direto no celular.
               </p>
             </div>
@@ -438,12 +420,12 @@
             <div class="form-group" style="margin-bottom: 16px;">
               <label class="form-label" for="locMapEmbedUrl">URL do Iframe Incorporado do Google Maps</label>
               <input type="url" id="locMapEmbedUrl" class="form-input" placeholder="https://www.google.com/maps/embed?pb=...">
-              <small style="font-size: 10px; color: var(--text-muted); display: block; margin-top: 3px;">
+              <small style="font-size: 12px; color: var(--text-muted); display: block; margin-top: 3px;">
                 Dica: No Google Maps, clique em "Compartilhar" → "Incorporar um mapa" e copie o link dentro de src="..."
               </small>
             </div>
 
-            <button type="submit" id="btnSaveLocation" class="btn-submit-action" style="background: var(--gradient-apple-red); font-size: 14px; min-height: 44px;">
+            <button type="submit" id="btnSaveLocation" class="btn-submit-action" style="font-size: 14px; min-height: 44px;">
               <span>💾</span> Salvar Localização no Banco & Site
             </button>
           </form>
@@ -525,7 +507,7 @@
               <h4 style="font-size: 13px; color: var(--disney-blue-dark); font-weight: 700; margin-bottom: 4px;">
                 🪙 Dados para Recebimento de Pix
               </h4>
-              <p style="font-size: 11px; color: var(--text-muted);">
+              <p style="font-size: 12px; color: var(--text-muted);">
                 Essa chave será apresentada aos convidados quando dividirem presentes ou contribuírem.
               </p>
             </div>
@@ -557,7 +539,7 @@
               </div>
             </div>
 
-            <button type="submit" id="btnSaveInfo" class="btn-submit-action" style="background: var(--gradient-disney-blue); font-size: 14px; min-height: 44px;">
+            <button type="submit" id="btnSaveInfo" class="btn-submit-action" style="font-size: 14px; min-height: 44px;">
               <span>💾</span> Salvar Dados da Festa & Pix
             </button>
           </form>
@@ -583,7 +565,7 @@
             <button type="button" id="btnFeedRefresh" class="btn-submit-action btn-toolbar btn-toolbar-quiet">
               <span>🔄</span> Atualizar
             </button>
-            <button type="button" id="btnFeedMarkRead" class="btn-submit-action btn-toolbar" style="background: var(--gradient-disney-blue);">
+            <button type="button" id="btnFeedMarkRead" class="btn-submit-action btn-toolbar">
               <span>✅</span> Marcar tudo como visto
             </button>
           </div>
@@ -615,28 +597,28 @@
                    style="width: 100%; max-width: 320px; display: block; margin: 0 auto; border-radius: 14px; border: 2px solid #e2e8f0; background: #000;">
               <source src="assets/video/convite-video.mp4" type="video/mp4">
             </video>
-            <p id="videoAtualInfo" style="font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 6px;"></p>
+            <p id="videoAtualInfo" style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 6px;"></p>
           </div>
 
           <form id="formVideo">
             <label class="form-label" for="videoFileInput">Escolher um novo vídeo (.mp4, até 120 MB)</label>
             <input type="file" id="videoFileInput" accept="video/mp4,video/quicktime" class="form-input" required
                    style="padding: 10px; min-height: 44px;">
-            <p style="font-size: 11px; color: var(--text-muted); margin: 6px 0 12px 0;">
+            <p style="font-size: 12px; color: var(--text-muted); margin: 6px 0 12px 0;">
               Vídeo em pé (vertical) funciona melhor no celular. O convite ajusta o
               formato da moldura sozinho.
             </p>
 
             <div id="videoProgressWrap" style="display: none; margin-bottom: 12px;">
               <div style="height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
-                <div id="videoProgressBar" style="height: 100%; width: 0%; background: var(--gradient-disney-blue); transition: width 0.2s ease;"></div>
+                <div id="videoProgressBar" style="height: 100%; width: 0%; background: var(--berry); transition: width 0.2s ease;"></div>
               </div>
-              <p id="videoProgressText" style="font-size: 11px; color: var(--text-secondary); text-align: center; margin-top: 4px;">Enviando...</p>
+              <p id="videoProgressText" style="font-size: 12px; color: var(--text-secondary); text-align: center; margin-top: 4px;">Enviando...</p>
             </div>
 
             <div id="videoFeedback" role="status" aria-live="polite" style="font-size: 12px; margin-bottom: 10px;"></div>
 
-            <button type="submit" id="btnUploadVideo" class="btn-submit-action" style="background: var(--gradient-apple-red); font-size: 14px; min-height: 44px;">
+            <button type="submit" id="btnUploadVideo" class="btn-submit-action" style="font-size: 14px; min-height: 44px;">
               <span>⬆️</span> Enviar e Substituir Vídeo
             </button>
           </form>
@@ -657,7 +639,7 @@
         <h3 id="giftFormModalTitle" style="font-family: 'Cinzel', serif; font-size: 18px; color: var(--disney-red);">
           Cadastrar Novo Presente
         </h3>
-        <p style="font-size: 11px; color: var(--text-secondary);">
+        <p style="font-size: 12px; color: var(--text-secondary);">
           Configure presente compartilhado (com Pix) ou unitário (comprar na loja e levar).
         </p>
       </div>
@@ -666,13 +648,13 @@
         <input type="hidden" id="giftEditId" value="">
 
         <div class="form-group" style="margin-bottom: 8px;">
-          <label class="form-label" for="giftTitleInput" style="font-size: 11px;">Título do Presente *</label>
+          <label class="form-label" for="giftTitleInput" style="font-size: 12px;">Título do Presente *</label>
           <input type="text" id="giftTitleInput" class="form-input" placeholder="Ex: Carrinho de Passeio ou Vestidinho Princesa" required>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
           <div>
-            <label class="form-label" for="giftCategoryInput" style="font-size: 11px;">Categoria *</label>
+            <label class="form-label" for="giftCategoryInput" style="font-size: 12px;">Categoria *</label>
             <select id="giftCategoryInput" class="form-select" required>
               <option value="Roupinhas">Roupinhas</option>
               <option value="Sapatinhos">Sapatinhos</option>
@@ -684,7 +666,7 @@
           </div>
 
           <div>
-            <label class="form-label" for="giftTypeInput" style="font-size: 11px;">Tipo de Presente *</label>
+            <label class="form-label" for="giftTypeInput" style="font-size: 12px;">Tipo de Presente *</label>
             <select id="giftTypeInput" class="form-select" required>
               <option value="rachar">🤝 Presente Dividido (Pix)</option>
               <option value="pessoal">🎁 Presente Unitário (Levar)</option>
@@ -694,31 +676,31 @@
 
         <!-- URL da Foto com Presets -->
         <div class="form-group" style="margin-bottom: 8px;">
-          <label class="form-label" for="giftImageInput" style="font-size: 11px;">URL da Foto do Presente (opcional)</label>
+          <label class="form-label" for="giftImageInput" style="font-size: 12px;">URL da Foto do Presente (opcional)</label>
           <input type="url" id="giftImageInput" class="form-input" placeholder="https://exemplo.com/foto.jpg">
           <div style="margin-top: 4px;">
-            <span style="font-size: 10px; color: var(--text-muted);">Deixe em branco para usar o desenho do tema (👗 roupa, 👟 sapato, 🧸 brinquedo).</span>
+            <span style="font-size: 12px; color: var(--text-muted);">Deixe em branco para usar o desenho do tema (👗 roupa, 👟 sapato, 🧸 brinquedo).</span>
           </div>
         </div>
 
         <!-- Link da Loja (Onde comprar) -->
         <div class="form-group" style="margin-bottom: 8px;">
-          <label class="form-label" for="giftStoreLinkInput" style="font-size: 11px;">Link da Loja Onde Comprar (opcional)</label>
+          <label class="form-label" for="giftStoreLinkInput" style="font-size: 12px;">Link da Loja Onde Comprar (opcional)</label>
           <input type="url" id="giftStoreLinkInput" class="form-input" placeholder="https://www.amazon.com.br/dp/... ou Mercado Livre">
         </div>
 
         <!-- Campos de Presente Dividido -->
         <div id="fieldsRacharGroup" style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 12px; padding: 10px; margin-bottom: 8px;">
-          <h4 style="font-size: 11px; color: #166534; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">
+          <h4 style="font-size: 12px; color: #166534; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">
             🤝 Metas do Presente Dividido (Pix)
           </h4>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
             <div>
-              <label class="form-label" style="font-size: 10px;">Valor Total / Meta (R$)</label>
+              <label class="form-label" style="font-size: 12px;">Valor Total / Meta (R$)</label>
               <input type="number" id="giftValorTotalInput" class="form-input" min="50" step="10" placeholder="500">
             </div>
             <div>
-              <label class="form-label" style="font-size: 10px;">Já Arrecadado (R$)</label>
+              <label class="form-label" style="font-size: 12px;">Já Arrecadado (R$)</label>
               <input type="number" id="giftArrecadadoInput" class="form-input" min="0" step="10" placeholder="0">
             </div>
           </div>
@@ -726,19 +708,19 @@
 
         <!-- Campos de Presente Unitário -->
         <div id="fieldsPessoalGroup" style="display: none; background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 12px; padding: 10px; margin-bottom: 8px;">
-          <h4 style="font-size: 11px; color: #991b1b; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">
+          <h4 style="font-size: 12px; color: #991b1b; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">
             🎁 Estado do Presente Unitário
           </h4>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
             <div>
-              <label class="form-label" style="font-size: 10px;">Status</label>
+              <label class="form-label" style="font-size: 12px;">Status</label>
               <select id="giftStatusInput" class="form-select" style="min-height: 44px;">
                 <option value="disponivel">✨ Disponível</option>
                 <option value="reservado">💖 Reservado</option>
               </select>
             </div>
             <div>
-              <label class="form-label" style="font-size: 10px;">Reservado Por (Nome)</label>
+              <label class="form-label" style="font-size: 12px;">Reservado Por (Nome)</label>
               <input type="text" id="giftReservadoNomeInput" class="form-input" placeholder="Nome do Convidado">
             </div>
           </div>
@@ -746,11 +728,11 @@
 
         <!-- Descrição -->
         <div class="form-group" style="margin-bottom: 12px;">
-          <label class="form-label" for="giftDescInput" style="font-size: 11px;">Descrição / Detalhes</label>
+          <label class="form-label" for="giftDescInput" style="font-size: 12px;">Descrição / Detalhes</label>
           <textarea id="giftDescInput" class="form-textarea" placeholder="Detalhes de cor, tamanho ou modelo..."></textarea>
         </div>
 
-        <button type="submit" class="btn-submit-action" style="background: var(--gradient-apple-red); font-size: 15px; min-height: 44px;">
+        <button type="submit" class="btn-submit-action" style="font-size: 15px; min-height: 44px;">
           <span>💾</span> Salvar Presente
         </button>
       </form>
@@ -793,13 +775,13 @@
 
       <!-- Lançar Pix Manual -->
       <div style="background: #f8fafc; border-radius: 12px; border: 1.5px solid #cbd5e1; padding: 10px; margin-top: 10px;">
-        <h4 style="font-size: 11px; color: var(--disney-blue-dark); font-weight: 700; margin-bottom: 6px;">
+        <h4 style="font-size: 12px; color: var(--disney-blue-dark); font-weight: 700; margin-bottom: 6px;">
           ➕ Lançar Pix Manual (Recebido fora do site)
         </h4>
         <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 6px;">
           <input type="text" id="manualContribName" class="form-input" placeholder="Nome" style="min-height: 44px; font-size: 12px;">
           <input type="number" id="manualContribAmount" class="form-input" placeholder="R$" style="min-height: 44px; font-size: 12px;">
-          <button type="button" id="btnAddManualContrib" class="btn-submit-action" style="font-size: 11px; min-height: 44px; padding: 4px; background: var(--gradient-disney-blue);">
+          <button type="button" id="btnAddManualContrib" class="btn-submit-action" style="font-size: 12px; min-height: 44px; padding: 4px; background: var(--berry);">
             Lançar
           </button>
         </div>
@@ -815,9 +797,9 @@
         Comprovante Pix Anexado
       </h3>
       <div id="receiptGuestInfo" style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;"></div>
-      <img id="receiptFullImage" class="receipt-full-img" src="" alt="Comprovante Pix">
+      <img id="receiptFullImage" class="receipt-full-img" alt="Comprovante">
       <div style="margin-top: 8px;">
-        <button type="button" class="btn-submit-action" id="btnOkReceiptLightbox" style="background: var(--gradient-golden-sun); color: #78350f; font-size: 13px; min-height: 44px;">
+        <button type="button" class="btn-submit-action btn-quiet" id="btnOkReceiptLightbox" style="font-size: 13px; min-height: 44px;">
           Fechar Visualização
         </button>
       </div>
@@ -1302,25 +1284,16 @@
         const gifts = getGiftsData();
         const filterVal = adminGiftFilter.value;
 
-        // Métricas
-        let total = gifts.length;
-        let splitCount = 0;
-        let personalCount = 0;
-        let totalRaised = 0;
+        // Metricas: quantas sugestoes existem e quantas ja tem alguem levando.
+        const total = gifts.length;
+        let comComprador = 0;
 
         gifts.forEach(g => {
-          if (g.tipo === "rachar") {
-            splitCount++;
-            totalRaised += (Number(g.arrecadado) || 0);
-          } else {
-            personalCount++;
-          }
+          if (listarCompradores(g).length > 0) comComprador++;
         });
 
         document.getElementById("statTotalGifts").textContent = total;
-        document.getElementById("statSplitGifts").textContent = splitCount;
-        document.getElementById("statPersonalGifts").textContent = personalCount;
-        document.getElementById("statSplitRaised").textContent = `R$ ${totalRaised.toFixed(2).replace('.', ',')}`;
+        document.getElementById("statPersonalGifts").textContent = comComprador;
 
         // Filtragem
         const filtered = gifts.filter(g => {
@@ -1360,24 +1333,24 @@
             </td>
             <td data-label="Presente">
               <strong style="color: var(--text-primary); font-size: 13px;">${gift.titulo}</strong>
-              <div style="font-size: 11px; color: var(--text-muted);">${gift.categoria || 'Geral'}</div>
+              <div style="font-size: 12px; color: var(--text-muted);">${gift.categoria || 'Geral'}</div>
             </td>
             <td data-label="Tipo">
-              <span class="badge-status ${isDivided ? 'badge-sim' : 'badge-nao'}" style="font-size: 10px;">
+              <span class="badge-status ${isDivided ? 'badge-sim' : 'badge-nao'}" style="font-size: 12px;">
                 ${isDivided ? '🤝 Dividido (Pix)' : '🎁 Unitário'}
               </span>
             </td>
             <td data-label="Loja">
-              ${gift.linkLoja ? `<a href="${gift.linkLoja}" target="_blank" style="color: var(--disney-blue); font-size: 11px; font-weight: 700; text-decoration: underline;">Abrir Loja ↗</a>` : '<span style="color: #94a3b8; font-size: 11px;">Sem link</span>'}
+              ${gift.linkLoja ? `<a href="${gift.linkLoja}" target="_blank" style="color: var(--disney-blue); font-size: 12px; font-weight: 700; text-decoration: underline;">Abrir Loja ↗</a>` : '<span style="color: #94a3b8; font-size: 12px;">Sem link</span>'}
             </td>
             <td data-label="Status">
               ${isDivided ? `
-                <div style="font-size: 11px;">
+                <div style="font-size: 12px;">
                   <strong>R$ ${raisedVal}</strong> de R$ ${totalVal} (${pct}%)
                   <div style="color: var(--disney-red); font-weight: 700;">Falta R$ ${remaining}</div>
                 </div>
               ` : `
-                <div style="font-size: 11px;">
+                <div style="font-size: 12px;">
                   ${isClaimed ? `
                     <span style="color: #e5243b; font-weight: 700;">💖 ${compradores.length} ${compradores.length === 1 ? 'vai levar' : 'vão levar'}</span>
                     <ul class="admin-buyers-list">
@@ -1394,18 +1367,18 @@
             </td>
             <td data-label="Ações" style="text-align: right;">
               ${isDivided ? `
-                <button type="button" class="btn-view-contribs" data-id="${gift.id}" style="padding: 4px 8px; font-size: 11px; border-radius: 8px; border: 1px solid var(--disney-blue); background: #f0f7ff; color: var(--disney-blue); font-weight: 700; cursor: pointer; margin-right: 4px;">
+                <button type="button" class="btn-view-contribs" data-id="${gift.id}" style="padding: 4px 8px; font-size: 12px; border-radius: 8px; border: 1px solid var(--disney-blue); background: #f0f7ff; color: var(--disney-blue); font-weight: 700; cursor: pointer; margin-right: 4px;">
                   🧾 Pix (${gift.contribuicoes ? gift.contribuicoes.length : 0})
                 </button>
               ` : isClaimed ? `
-                <button type="button" class="btn-free-reserve" data-id="${gift.id}" style="padding: 4px 8px; font-size: 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; margin-right: 4px;" title="Liberar para outro convidado">
+                <button type="button" class="btn-free-reserve" data-id="${gift.id}" style="padding: 4px 8px; font-size: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; margin-right: 4px;" title="Liberar para outro convidado">
                   Liberar
                 </button>
               ` : ''}
-              <button type="button" class="btn-edit-gift" data-id="${gift.id}" style="padding: 4px 8px; font-size: 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; margin-right: 4px;">
+              <button type="button" class="btn-edit-gift" data-id="${gift.id}" style="padding: 4px 8px; font-size: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; margin-right: 4px;">
                 ✏️
               </button>
-              <button type="button" class="btn-del-gift" data-id="${gift.id}" style="padding: 4px 8px; font-size: 11px; border-radius: 8px; border: 1px solid #fca5a5; background: #fee2e2; color: #991b1b; cursor: pointer;">
+              <button type="button" class="btn-del-gift" data-id="${gift.id}" style="padding: 4px 8px; font-size: 12px; border-radius: 8px; border: 1px solid #fca5a5; background: #fee2e2; color: #991b1b; cursor: pointer;">
                 🗑️
               </button>
             </td>
@@ -1534,10 +1507,10 @@
               <td style="color: #16a34a; font-weight: 700;">R$ ${item.valor}</td>
               <td>
                 ${hasReceipt ? `
-                  <button type="button" class="btn-view-receipt-pic" data-index="${index}" style="padding: 2px 6px; font-size: 11px; border-radius: 6px; background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; cursor: pointer; font-weight: 700;">
+                  <button type="button" class="btn-view-receipt-pic" data-index="${index}" style="padding: 2px 6px; font-size: 12px; border-radius: 6px; background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; cursor: pointer; font-weight: 700;">
                     👁️ Ver Print
                   </button>
-                ` : '<span style="color: #94a3b8; font-size: 11px;">Sem imagem</span>'}
+                ` : '<span style="color: #94a3b8; font-size: 12px;">Sem imagem</span>'}
               </td>
               <td>
                 <button type="button" class="btn-del-contrib" data-index="${index}" style="border: none; background: none; color: #dc2626; cursor: pointer; font-weight: 800;">✕</button>

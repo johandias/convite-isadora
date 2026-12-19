@@ -36,7 +36,7 @@ const CONVITE_CONFIG = {
     cidade: "Campina Grande",
     estado: "PB",
     cep: "",
-    referencia: "",
+    referencia: "Fácil estacionamento no local. Recebemos vocês a partir das 16:30.",
     // Link direto do Google Maps para abrir no app/navegador
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Mato+Grosso%2C+308+-+Monte+Castelo%2C+Campina+Grande+-+PB",
     // Link do Waze

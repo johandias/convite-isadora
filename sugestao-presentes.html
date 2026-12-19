@@ -429,6 +429,8 @@
         </div>
       </div>
 
+      <p id="claimGiftBuyers" class="gift-buyers-note" hidden></p>
+
       <form id="formClaimGift">
         <input type="hidden" id="claimGiftId" value="">
 
@@ -442,7 +444,9 @@
           <input type="tel" id="claimGuestPhone" class="form-input" placeholder="(11) 99999-9999">
         </div>
 
-        <button type="submit" class="btn-submit-action" style="background: var(--gradient-apple-red); font-size: 15px; margin-top: 10px; min-height: 44px;">
+        <p id="claimFeedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+
+        <button type="submit" id="btnClaimSubmit" class="btn-submit-action" style="background: var(--gradient-apple-red); font-size: 15px; margin-top: 10px; min-height: 44px;">
           <span>💖</span> Confirmar que Vou Comprar e Levar
         </button>
       </form>
@@ -986,6 +990,23 @@
         const gift = gifts.find(g => g.id === giftId);
         if (!gift) return;
 
+        // Limpa o aviso e o botao de uma tentativa anterior.
+        if (typeof mostrarAvisoClaim === "function") mostrarAvisoClaim("", "");
+        if (btnClaimSubmit) {
+          btnClaimSubmit.disabled = false;
+          btnClaimSubmit.innerHTML = "<span>💖</span> Confirmar que Vou Comprar e Levar";
+        }
+
+        // Mostra quem ja vai levar, para a pessoa decidir com a informacao na mao.
+        const jaLevam = listarCompradores(gift);
+        const avisoJa = document.getElementById("claimGiftBuyers");
+        if (avisoJa) {
+          avisoJa.innerHTML = jaLevam.length
+            ? `<span>💖</span> <span>Já vão levar: <strong>${jaLevam.map(c => escaparHtml(c.nome || "um convidado")).join(", ")}</strong>. Você também pode levar, se quiser.</span>`
+            : "";
+          avisoJa.hidden = jaLevam.length === 0;
+        }
+
         document.getElementById("claimGiftId").value = gift.id;
         document.getElementById("claimGiftTitle").textContent = gift.titulo;
         document.getElementById("claimGiftCat").textContent = gift.categoria || "Geral";
@@ -1012,56 +1033,95 @@
         if (e.target === modalClaim) modalClaim.classList.remove("active");
       });
 
+      const avisoClaim = document.getElementById("claimFeedback");
+      const btnClaimSubmit = document.getElementById("btnClaimSubmit");
+
+      function mostrarAvisoClaim(texto, tipo) {
+        avisoClaim.textContent = texto;
+        avisoClaim.className = "form-feedback form-feedback-" + tipo;
+        avisoClaim.hidden = !texto;
+      }
+
+      function comemorarPresente(nome, aviso) {
+        modalClaim.classList.remove("active");
+        renderCatalog();
+        kissThanksMessage.innerHTML = `
+          <strong>${escaparHtml(nome)}</strong>, que lindo mimo! A Princesinha Isadora mandou um beijo bem doce e estalado na bochecha e agradece de todo o coração! Te esperamos na festa! 🥰👑🍎
+          ${aviso ? `<span class="kiss-thanks-note">${escaparHtml(aviso)}</span>` : ""}
+        `;
+        kissThanksOverlay.classList.add("active");
+        if (window.fairytaleConfetti) window.fairytaleConfetti.burst({ count: 100, power: 1.3 });
+        if (window.fairytaleAudio) window.fairytaleAudio.playSparkle();
+      }
+
       formClaim.addEventListener("submit", (e) => {
         e.preventDefault();
         const giftId = document.getElementById("claimGiftId").value;
-        const name = document.getElementById("claimGuestName").value.trim();
+        const campoNome = document.getElementById("claimGuestName");
+        const name = campoNome.value.trim();
         const phone = document.getElementById("claimGuestPhone").value.trim();
 
-        if (!name) return;
+        if (name.length < 2) {
+          mostrarAvisoClaim("Escreva seu nome para a mamãe e o papai saberem quem vai levar.", "erro");
+          campoNome.focus();
+          return;
+        }
 
         const gifts = getGifts();
         const giftIndex = gifts.findIndex(g => g.id === giftId);
-        if (giftIndex !== -1) {
-          const agora = {
-            nome: name,
-            telefone: phone,
-            data: new Date().toLocaleDateString("pt-BR")
-          };
+        if (giftIndex === -1) {
+          mostrarAvisoClaim("Não encontramos esse presente. Recarregue a página e tente de novo.", "erro");
+          return;
+        }
+
+        const agora = { nome: name, telefone: phone, data: new Date().toLocaleDateString("pt-BR") };
+
+        // Estado de envio: sem isso, um toque duplo registra a pessoa duas vezes.
+        const rotuloOriginal = btnClaimSubmit.innerHTML;
+        btnClaimSubmit.disabled = true;
+        btnClaimSubmit.innerHTML = "<span>⏳</span> Registrando...";
+        mostrarAvisoClaim("", "");
+
+        const gravarLocalmente = () => {
           gifts[giftIndex].status = "reservado";
           gifts[giftIndex].reservadoPor = agora;
-          // Acumula em vez de substituir: o presente aceita varios compradores.
           const atuais = Array.isArray(gifts[giftIndex].compradores) ? gifts[giftIndex].compradores : [];
           gifts[giftIndex].compradores = [...atuais, agora];
           saveGifts(gifts);
+        };
 
-          // Sincroniza reserva com o Supabase PostgreSQL
-          fetch("/api/gifts/reserve", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              giftId: giftId,
-              nome: name,
-              telefone: phone
-            })
-          }).catch(err => console.log("Nota: Salvo localmente. Sincronização em nuvem pendente.", err));
-        }
+        const restaurarBotao = () => {
+          btnClaimSubmit.disabled = false;
+          btnClaimSubmit.innerHTML = rotuloOriginal;
+        };
 
-        modalClaim.classList.remove("active");
-        renderCatalog();
-
-        // Dispara Reação de Beijo também na reserva de presente unitário
-        kissThanksMessage.innerHTML = `
-          <strong>${escaparHtml(name)}</strong>, que lindo mimo! A Princesinha Isadora mandou um beijo bem doce e estalado na bochecha e agradece de todo o coração! Te esperamos na festa! 🥰👑🍎
-        `;
-        kissThanksOverlay.classList.add("active");
-
-        if (window.fairytaleConfetti) {
-          window.fairytaleConfetti.burst({ count: 100, power: 1.3 });
-        }
-        if (window.fairytaleAudio) {
-          window.fairytaleAudio.playSparkle();
-        }
+        fetch("/api/gifts/reserve", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ giftId, nome: name, telefone: phone })
+        })
+          .then((res) => res.json().then((corpo) => ({ ok: res.ok, corpo })))
+          .then(({ ok, corpo }) => {
+            if (!ok || !corpo.success) throw new Error(corpo.error || "Falha ao registrar.");
+            // Usa a lista que voltou do servidor, que ja inclui quem confirmou antes.
+            if (Array.isArray(corpo.compradores)) {
+              gifts[giftIndex].compradores = corpo.compradores;
+              gifts[giftIndex].status = "reservado";
+              gifts[giftIndex].reservadoPor = agora;
+              saveGifts(gifts);
+            } else {
+              gravarLocalmente();
+            }
+            restaurarBotao();
+            comemorarPresente(name, "");
+          })
+          .catch(() => {
+            // Sem servidor o registro fica so neste aparelho, e dizer isso e
+            // mais honesto do que comemorar como se tivesse sido salvo.
+            gravarLocalmente();
+            restaurarBotao();
+            comemorarPresente(name, "Anotamos aqui no seu aparelho. Avise a mamãe pelo WhatsApp para garantir!");
+          });
       });
 
       // Delegação de cliques nos cards

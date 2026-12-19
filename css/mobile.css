@@ -174,3 +174,313 @@
     min-height: 44px;
   }
 }
+
+/* ============================================================================
+   PAINEL ADMIN: BARRA DE ACOES, ABAS E TABELA
+   .btn-submit-action nasceu para o botao largo de formulario e traz
+   width:100%. Dentro de uma barra flex com wrap, cada botao reivindicava a
+   linha inteira e os tres ficavam empilhados ocupando meia tela.
+   ========================================================================== */
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.admin-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Botao de barra: largura pelo conteudo, nao pela linha toda. */
+.btn-toolbar {
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.btn-toolbar-quiet {
+  background: #f1f5f9;
+  color: var(--text-primary);
+  border: 1.5px solid #cbd5e1;
+}
+
+.admin-toolbar-filter {
+  width: auto;
+  min-width: 190px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* As abas eram cortadas na borda ("Víd...") com uma barra de rolagem
+   horizontal. Quebrar em varias linhas mostra todas de uma vez. */
+.admin-nav-tabs {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+@media (max-width: 860px) {
+  .admin-toolbar {
+    justify-content: flex-start;
+  }
+
+  .admin-toolbar-actions,
+  .admin-toolbar-filter {
+    width: 100%;
+  }
+
+  .btn-toolbar {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* --- Tabela de presentes no celular ----------------------------------------
+   Seis colunas nao cabem em 360px. Abaixo de 720px cada linha vira um cartao
+   e cada celula ganha o rotulo da coluna a esquerda, via data-label.
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .table-container table,
+  .table-container thead,
+  .table-container tbody,
+  .table-container th,
+  .table-container td,
+  .table-container tr {
+    display: block;
+  }
+
+  .table-container thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .table-container tr {
+    margin-bottom: 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 12px;
+    background: #fff;
+  }
+
+  .table-container td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    border: 0;
+    padding: 6px 0;
+    text-align: right;
+  }
+
+  .table-container td::before {
+    content: attr(data-label);
+    flex: 0 0 38%;
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+
+  /* Celulas sem rotulo util ocupam a largura toda. */
+  .table-container td[data-label=""]::before {
+    display: none;
+  }
+}
+
+/* Coluna "Acoes": os botoes quebravam em duas linhas no desktop depois que o
+   nowrap inline saiu. Mantem tudo numa linha so, alinhado a direita. */
+@media (min-width: 721px) {
+  .table-container td[data-label="Ações"] {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 720px) {
+  /* No modo cartao os botoes viram uma fileira confortavel. */
+  .table-container td[data-label="Ações"] {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+/* ============================================================================
+   MURAL DE NOVIDADES DO PAINEL
+   ========================================================================== */
+
+.admin-badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.feed-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.feed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feed-empty {
+  padding: 22px 14px;
+  text-align: center;
+  color: #64748b;
+  font-size: 12.5px;
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
+}
+
+.feed-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+}
+
+/* O que chegou depois da ultima visita fica destacado, sem depender so da
+   cor: tem tambem a barra a esquerda e o ponto antes do nome. */
+.feed-item.is-new {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+
+.feed-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.feed-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.feed-line {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+.feed-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #dc2626;
+  vertical-align: middle;
+}
+
+.feed-msg {
+  margin: 4px 0 0 0;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11.5px;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.feed-time {
+  display: block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+/* ============================================================================
+   RETORNO AO CONVIDADO NO FORMULARIO DE PRESENTE
+   O aviso usa cor, icone e texto, nunca so a cor, para quem nao distingue
+   verde de vermelho entender igual.
+   ========================================================================== */
+
+.form-feedback {
+  margin: 10px 0 0 0;
+  padding: 9px 12px;
+  border-radius: 11px;
+  font-size: 12px;
+  line-height: 1.4;
+  border: 1.5px solid transparent;
+}
+
+.form-feedback-erro {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.form-feedback-erro::before {
+  content: "⚠️ ";
+}
+
+.form-feedback-ok {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.form-feedback-ok::before {
+  content: "✅ ";
+}
+
+/* Observacao dentro do cartao de agradecimento, usada quando o registro
+   ficou so no aparelho por falta de servidor. */
+.kiss-thanks-note {
+  display: block;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  color: #78350f;
+  font-size: 11.5px;
+  font-weight: 600;
+}

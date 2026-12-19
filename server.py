@@ -510,6 +510,55 @@ class ConviteHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
                     print("[Gifts Fetch Error]", e)
             return self.send_json(200, {"success": True, "gifts": items})
 
+        # 2b. Mural de novidades do painel: tudo que os convidados fizeram,
+        # de varias tabelas, numa lista unica em ordem de tempo.
+        elif parsed.path == '/api/activity':
+            db = get_db()
+            if not db:
+                return self.send_json(200, {"success": True, "eventos": []})
+            eventos = []
+            try:
+                consultas = [
+                    ("rsvp", """
+                        SELECT guest_name, attendance, adults, kids, message, created_at
+                        FROM public.rsvps ORDER BY created_at DESC LIMIT 60
+                    """),
+                    ("compra", """
+                        SELECT r.guest_name, g.titulo, r.guest_phone, NULL, NULL, r.created_at
+                        FROM public.gift_reservations r
+                        LEFT JOIN public.gifts g ON g.id = r.gift_id
+                        ORDER BY r.created_at DESC LIMIT 60
+                    """),
+                    ("pix", """
+                        SELECT c.guest_name, g.titulo, c.amount, c.status, c.message, c.created_at
+                        FROM public.gift_contributions c
+                        LEFT JOIN public.gifts g ON g.id = c.gift_id
+                        ORDER BY c.created_at DESC LIMIT 60
+                    """),
+                    ("recado", """
+                        SELECT author_name, author_role, NULL, NULL, message, created_at
+                        FROM public.guest_messages ORDER BY created_at DESC LIMIT 60
+                    """),
+                ]
+                for tipo, sql in consultas:
+                    for r in db.run(sql):
+                        eventos.append({
+                            "tipo": tipo,
+                            "quem": r[0],
+                            "sobre": str(r[1]) if r[1] is not None else None,
+                            "valor": float(r[2]) if tipo == "pix" and r[2] is not None else (r[2] if r[2] is not None else None),
+                            "extra": r[3],
+                            "mensagem": r[4],
+                            "quando": r[5].isoformat() if r[5] else None
+                        })
+                db.close()
+            except Exception as e:
+                print("[Activity Error]", e)
+                return self.send_json(500, {"success": False, "error": str(e)})
+
+            eventos.sort(key=lambda e: e["quando"] or "", reverse=True)
+            return self.send_json(200, {"success": True, "eventos": eventos[:80]})
+
         # 3. Obter Localização da Festa
         elif parsed.path == '/api/location':
             db = get_db()

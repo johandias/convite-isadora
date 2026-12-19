@@ -104,11 +104,7 @@ const CONVITE_CONFIG = {
         linkLoja: "https://www.amazon.com.br/s?k=carrinho+bebe+travel+system",
         valorTotal: 800,
         valorCota: 50,
-        arrecadado: 250,
-        contribuicoes: [
-          { nome: "Padrinho Lucas", valor: 150, data: "27/09/2026", mensagem: "Para passear muito com a dinda e o dindo!" },
-          { nome: "Tia Cláudia", valor: 100, data: "28/09/2026", mensagem: "Um beijo enorme na princesa!" }
-        ]
+        arrecadado: 0,
       },
       {
         id: "gift-piscina-02",
@@ -120,10 +116,7 @@ const CONVITE_CONFIG = {
         linkLoja: "https://www.amazon.com.br/s?k=piscina+de+bolinhas+espuma+bebe",
         valorTotal: 300,
         valorCota: 30,
-        arrecadado: 90,
-        contribuicoes: [
-          { nome: "Tio Renato", valor: 90, data: "28/09/2026", mensagem: "Muitas brincadeiras divertidas pra você!" }
-        ]
+        arrecadado: 0,
       },
       {
         id: "gift-cadeirinha-03",
@@ -135,10 +128,7 @@ const CONVITE_CONFIG = {
         linkLoja: "https://www.amazon.com.br/s?k=cadeira+auto+bebe+isofix",
         valorTotal: 650,
         valorCota: 50,
-        arrecadado: 100,
-        contribuicoes: [
-          { nome: "Vovó Helena", valor: 100, data: "28/09/2026", mensagem: "Segurança e amor sempre com a vovó!" }
-        ]
+        arrecadado: 0,
       },
 
       // Presentes Pessoais (Escolher, Comprar e Levar Presencialmente)

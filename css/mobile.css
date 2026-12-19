@@ -1,0 +1,176 @@
+/* ============================================================================
+   AJUSTES DE CELULAR
+   Carregado por ultimo em todas as paginas, para vencer por ordem de cascata
+   sem precisar de !important.
+
+   Dois problemas medidos num viewport de 360px:
+
+   1. Alvos de toque pequenos. Os contadores de adultos/criancas tinham 28x28,
+      os botoes flutuantes 33px de altura e os filtros 32px. O minimo confortavel
+      e 44px, o que tambem e o criterio da WCAG 2.5.5.
+
+   2. Zoom automatico do iOS. O Safari amplia a pagina sozinho quando um campo
+      com fonte abaixo de 16px recebe foco, e o convidado fica com o layout
+      deslocado no meio do formulario. Os campos estavam em 13px.
+   ========================================================================== */
+
+@media (max-width: 640px) {
+
+  /* --- Campos de formulario ------------------------------------------------
+     16px e o limite abaixo do qual o iOS amplia ao focar. */
+  .form-input,
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="url"],
+  input[type="number"],
+  input[type="password"],
+  input[type="file"],
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 46px;
+  }
+
+  textarea {
+    min-height: 90px;
+  }
+
+  /* --- Contadores de + / - -------------------------------------------------
+     Eram 28x28. Crescem para 44 sem esticar a linha em que ficam. */
+  .counter-btn-mini {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    font-size: 18px;
+  }
+
+  /* --- Botoes de acao ------------------------------------------------------ */
+  .btn-submit-action,
+  .btn-gift-action {
+    min-height: 48px;
+  }
+
+  .btn-store-link,
+  .gift-filter-btn,
+  .floating-action-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* O link de voltar tinha 27px de altura. O padding vertical o leva a 44
+     mantendo o texto no mesmo tamanho. */
+  .brand-crest {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 8px;
+  }
+
+  /* Botao so de icone (o de ligar/desligar a musica) ficava com 36px de
+     largura. Quadrado de 44 para o alvo ficar igual nos dois eixos. */
+  .music-toggle-btn {
+    min-width: 44px;
+  }
+
+  /* --- Legibilidade --------------------------------------------------------
+     Nada de texto abaixo de 11px num convite que sera aberto no celular. */
+  .floating-action-btn {
+    font-size: 11.5px;
+  }
+
+  /* --- Tabela do admin -----------------------------------------------------
+     Rola na horizontal dentro do proprio container, em vez de empurrar a
+     pagina inteira para o lado. */
+  .admin-table-wrap,
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Telas bem estreitas: os filtros de presente passam a ocupar a linha toda
+   em vez de sumirem numa faixa que rola para o lado. */
+@media (max-width: 400px) {
+  .gift-filter-tabs {
+    flex-wrap: wrap;
+  }
+
+  .gift-filter-btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Quem prefere menos animacao no sistema nao deveria receber confete nem
+   partculas em movimento continuo. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   ALVOS DE TOQUE QUE SOBRARAM
+   Medidos num viewport de 360px. Dois tratamentos:
+
+   a) Botoes que podem simplesmente crescer (fechar modal, acoes do hero).
+   b) Chips e pilulas pequenas, onde aumentar o tamanho visual estragaria a
+      composicao. Nesses o alvo cresce por um ::after invisivel, tecnica que
+      amplia a area clicavel sem mudar uma linha do desenho.
+   ========================================================================== */
+
+@media (max-width: 640px) {
+
+  /* (a) Crescem de verdade */
+  .modal-close-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+
+  .btn-magic-tool,
+  .hero-royal-btn {
+    min-height: 44px;
+  }
+
+  /* (b) Area de toque ampliada sem mudar o visual */
+  .cota-chip,
+  .hero-pill-action,
+  .preset-img-btn {
+    position: relative;
+  }
+
+  .cota-chip::after,
+  .hero-pill-action::after,
+  .preset-img-btn::after {
+    content: "";
+    position: absolute;
+    /* Centra um alvo de 44px de altura sobre o chip, qualquer que seja a dele. */
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
+
+/* Controles do livro interativo: as setas tinham 34x34 e os botoes de acao
+   38px de altura, abaixo do minimo confortavel para o dedo. */
+@media (max-width: 640px) {
+  .book-nav-arrow {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+
+  .book-action-btn {
+    min-height: 44px;
+  }
+}

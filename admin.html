@@ -2,12 +2,13 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Painel do Administrador | 1º Aninho da Isadora</title>
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css?v=1">
   <style>
     /* Tela de Login de Proteção */
     .admin-login-screen {
@@ -213,6 +214,9 @@
         <button type="button" class="admin-tab-btn" id="tabBtnSettings">
           <span>⚙️</span> Dados & Pix
         </button>
+        <button type="button" class="admin-tab-btn" id="tabBtnVideo">
+          <span>🎬</span> Vídeo do Convite
+        </button>
       </nav>
 
       <!-- ================================================================
@@ -242,19 +246,19 @@
         <!-- Barra de Ações -->
         <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 14px;">
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button id="btnOpenNewGiftModal" class="btn-submit-action" style="background: var(--gradient-apple-red); font-size: 13px; min-height: 38px; padding: 6px 16px;">
+            <button id="btnOpenNewGiftModal" class="btn-submit-action" style="background: var(--gradient-apple-red); font-size: 13px; min-height: 44px; padding: 6px 16px;">
               <span>➕</span> Adicionar Presente
             </button>
-            <button id="btnExportGiftsCSV" class="btn-submit-action" style="background: var(--gradient-disney-blue); font-size: 12px; min-height: 38px; padding: 6px 12px;">
+            <button id="btnExportGiftsCSV" class="btn-submit-action" style="background: var(--gradient-disney-blue); font-size: 12px; min-height: 44px; padding: 6px 12px;">
               <span>📥</span> Exportar CSV
             </button>
-            <button id="btnResetGiftsDefault" class="btn-submit-action" style="background: #f1f5f9; color: var(--text-primary); border: 1.5px solid #cbd5e1; font-size: 12px; min-height: 38px; padding: 6px 12px;">
+            <button id="btnResetGiftsDefault" class="btn-submit-action" style="background: #f1f5f9; color: var(--text-primary); border: 1.5px solid #cbd5e1; font-size: 12px; min-height: 44px; padding: 6px 12px;">
               <span>🔄</span> Restaurar Padrões
             </button>
           </div>
 
           <!-- Filtro rápido -->
-          <select id="adminGiftFilter" class="form-select" style="min-height: 38px; padding: 4px 10px; font-size: 12px; width: auto;">
+          <select id="adminGiftFilter" class="form-select" style="min-height: 44px; padding: 4px 10px; font-size: 12px; width: auto;">
             <option value="todos">Todos os Presentes</option>
             <option value="rachar">Apenas Presentes Divididos</option>
             <option value="pessoal">Apenas Presentes Unitários</option>
@@ -314,7 +318,7 @@
           <span style="font-size: 13px; font-weight: 700; color: var(--disney-blue-dark);">
             Lista de Convidados Confirmados pelo Site:
           </span>
-          <button id="btnExportCSV" class="btn-submit-action" style="background: var(--gradient-disney-blue); font-size: 12px; min-height: 36px; padding: 6px 12px;">
+          <button id="btnExportCSV" class="btn-submit-action" style="background: var(--gradient-disney-blue); font-size: 12px; min-height: 44px; padding: 6px 12px;">
             <span>📥</span> Baixar CSV de Convidados
           </button>
         </div>
@@ -343,7 +347,7 @@
         </div>
 
         <div style="text-align: right; margin-top: 10px;">
-          <button id="btnClearData" class="btn-submit-action" style="background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; font-size: 11px; min-height: 34px; padding: 4px 10px;">
+          <button id="btnClearData" class="btn-submit-action" style="background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; font-size: 11px; min-height: 44px; padding: 4px 10px;">
             <span>🗑️</span> Limpar Lista de Presenças
           </button>
         </div>
@@ -373,7 +377,7 @@
             <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 12px;">
               <div>
                 <label class="form-label" for="locAddress">Endereço e Número *</label>
-                <input type="text" id="locAddress" class="form-input" placeholder="Ex: Av. das Flores Mágicas, 777" required>
+                <input type="text" id="locAddress" class="form-input" placeholder="Ex: Rua Mato Grosso, 308" required>
               </div>
               <div>
                 <label class="form-label" for="locNeighborhood">Bairro</label>
@@ -483,7 +487,7 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px;">
               <div>
                 <label class="form-label" for="infoEventDate">Data (DD/MM) *</label>
-                <input type="text" id="infoEventDate" class="form-input" placeholder="05/01" required>
+                <input type="text" id="infoEventDate" class="form-input" placeholder="17/01" required>
               </div>
               <div>
                 <label class="form-label" for="infoEventWeekday">Dia da Semana</label>
@@ -491,13 +495,13 @@
               </div>
               <div>
                 <label class="form-label" for="infoEventTime">Horário *</label>
-                <input type="text" id="infoEventTime" class="form-input" placeholder="19h00" required>
+                <input type="text" id="infoEventTime" class="form-input" placeholder="16:30" required>
               </div>
             </div>
 
             <div class="form-group" style="margin-bottom: 12px;">
               <label class="form-label" for="infoEventFullDateText">Texto Completo da Data</label>
-              <input type="text" id="infoEventFullDateText" class="form-input" placeholder="05 de Janeiro de 2027 às 19:00h">
+              <input type="text" id="infoEventFullDateText" class="form-input" placeholder="17 de Janeiro de 2027 às 16:30h">
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
@@ -525,7 +529,7 @@
             <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 12px;">
               <div>
                 <label class="form-label" for="infoPixKey">Chave Pix *</label>
-                <input type="text" id="infoPixKey" class="form-input" placeholder="isadora.1ano@exemplo.com ou CPF/celular" required>
+                <input type="text" id="infoPixKey" class="form-input" placeholder="CPF, celular, e-mail ou chave aleatória" required>
               </div>
               <div>
                 <label class="form-label" for="infoPixKeyType">Tipo de Chave</label>
@@ -551,6 +555,55 @@
 
             <button type="submit" id="btnSaveInfo" class="btn-submit-action" style="background: var(--gradient-disney-blue); font-size: 14px; min-height: 44px;">
               <span>💾</span> Salvar Dados da Festa & Pix
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ABA 5: TROCA DO VIDEO DE ABERTURA
+           ================================================================ -->
+      <section id="viewVideo" style="display: none;">
+        <div class="admin-card">
+          <div style="text-align: center; margin-bottom: 16px;">
+            <div style="font-size: 28px;">🎬 👑</div>
+            <h3 style="font-family: 'Cinzel', serif; font-size: 18px; color: var(--disney-red); margin: 4px 0 2px 0;">
+              Vídeo de Abertura
+            </h3>
+            <p style="font-size: 12px; color: var(--text-secondary);">
+              O vídeo que toca antes do convite. Ao enviar um novo, ele substitui o atual.
+            </p>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label class="form-label">Vídeo em uso agora</label>
+            <video id="videoAtualPreview" controls playsinline preload="metadata"
+                   style="width: 100%; max-width: 320px; display: block; margin: 0 auto; border-radius: 14px; border: 2px solid #e2e8f0; background: #000;">
+              <source src="assets/video/convite-video.mp4" type="video/mp4">
+            </video>
+            <p id="videoAtualInfo" style="font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 6px;"></p>
+          </div>
+
+          <form id="formVideo">
+            <label class="form-label" for="videoFileInput">Escolher um novo vídeo (.mp4, até 120 MB)</label>
+            <input type="file" id="videoFileInput" accept="video/mp4,video/quicktime" class="form-input" required
+                   style="padding: 10px; min-height: 44px;">
+            <p style="font-size: 11px; color: var(--text-muted); margin: 6px 0 12px 0;">
+              Vídeo em pé (vertical) funciona melhor no celular. O convite ajusta o
+              formato da moldura sozinho.
+            </p>
+
+            <div id="videoProgressWrap" style="display: none; margin-bottom: 12px;">
+              <div style="height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+                <div id="videoProgressBar" style="height: 100%; width: 0%; background: var(--gradient-disney-blue); transition: width 0.2s ease;"></div>
+              </div>
+              <p id="videoProgressText" style="font-size: 11px; color: var(--text-secondary); text-align: center; margin-top: 4px;">Enviando...</p>
+            </div>
+
+            <div id="videoFeedback" role="status" aria-live="polite" style="font-size: 12px; margin-bottom: 10px;"></div>
+
+            <button type="submit" id="btnUploadVideo" class="btn-submit-action" style="background: var(--gradient-apple-red); font-size: 14px; min-height: 44px;">
+              <span>⬆️</span> Enviar e Substituir Vídeo
             </button>
           </form>
         </div>
@@ -651,7 +704,7 @@
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
             <div>
               <label class="form-label" style="font-size: 10px;">Status</label>
-              <select id="giftStatusInput" class="form-select" style="min-height: 38px;">
+              <select id="giftStatusInput" class="form-select" style="min-height: 44px;">
                 <option value="disponivel">✨ Disponível</option>
                 <option value="reservado">💖 Reservado</option>
               </select>
@@ -716,9 +769,9 @@
           ➕ Lançar Pix Manual (Recebido fora do site)
         </h4>
         <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 6px;">
-          <input type="text" id="manualContribName" class="form-input" placeholder="Nome" style="min-height: 36px; font-size: 12px;">
-          <input type="number" id="manualContribAmount" class="form-input" placeholder="R$" style="min-height: 36px; font-size: 12px;">
-          <button type="button" id="btnAddManualContrib" class="btn-submit-action" style="font-size: 11px; min-height: 36px; padding: 4px; background: var(--gradient-disney-blue);">
+          <input type="text" id="manualContribName" class="form-input" placeholder="Nome" style="min-height: 44px; font-size: 12px;">
+          <input type="number" id="manualContribAmount" class="form-input" placeholder="R$" style="min-height: 44px; font-size: 12px;">
+          <button type="button" id="btnAddManualContrib" class="btn-submit-action" style="font-size: 11px; min-height: 44px; padding: 4px; background: var(--gradient-disney-blue);">
             Lançar
           </button>
         </div>
@@ -736,7 +789,7 @@
       <div id="receiptGuestInfo" style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;"></div>
       <img id="receiptFullImage" class="receipt-full-img" src="" alt="Comprovante Pix">
       <div style="margin-top: 8px;">
-        <button type="button" class="btn-submit-action" id="btnOkReceiptLightbox" style="background: var(--gradient-golden-sun); color: #78350f; font-size: 13px; min-height: 38px;">
+        <button type="button" class="btn-submit-action" id="btnOkReceiptLightbox" style="background: var(--gradient-golden-sun); color: #78350f; font-size: 13px; min-height: 44px;">
           Fechar Visualização
         </button>
       </div>
@@ -775,17 +828,23 @@
 
       formLogin.addEventListener("submit", (e) => {
         e.preventDefault();
-        if (passInput.value.trim() === ADMIN_PASS) {
+        const digitada = passInput.value.trim();
+        if (digitada === ADMIN_PASS) {
           sessionStorage.setItem("isadora_admin_logged", "true");
+          // Guardada porque o upload de vídeo é conferido no servidor, que
+          // espera a senha no cabeçalho X-Admin-Password.
+          sessionStorage.setItem("isadora_admin_pass", digitada);
+          passInput.value = "";
           checkAuth();
         } else {
-          alert("Senha incorreta! Dica: a senha é isadora1ano");
+          alert("Senha incorreta.");
           passInput.focus();
         }
       });
 
       btnLogout.addEventListener("click", () => {
         sessionStorage.removeItem("isadora_admin_logged");
+        sessionStorage.removeItem("isadora_admin_pass");
         checkAuth();
       });
 
@@ -801,12 +860,15 @@
       const viewRsvp = document.getElementById("viewRsvp");
       const viewLocation = document.getElementById("viewLocation");
       const viewSettings = document.getElementById("viewSettings");
+      const tabBtnVideo = document.getElementById("tabBtnVideo");
+      const viewVideo = document.getElementById("viewVideo");
 
       const adminTabs = [
         { btn: tabBtnGifts, view: viewGifts },
         { btn: tabBtnRsvp, view: viewRsvp },
         { btn: tabBtnLocation, view: viewLocation },
-        { btn: tabBtnSettings, view: viewSettings }
+        { btn: tabBtnSettings, view: viewSettings },
+        { btn: tabBtnVideo, view: viewVideo }
       ];
 
       function switchTab(activeBtn) {
@@ -838,6 +900,105 @@
         switchTab(tabBtnSettings);
         loadInfoData();
       });
+
+      tabBtnVideo.addEventListener("click", () => {
+        switchTab(tabBtnVideo);
+        atualizarPreviewVideo();
+      });
+
+      // ----------------------------------------------------------------------
+      // 2b. TROCA DO VÍDEO DE ABERTURA
+      // ----------------------------------------------------------------------
+      const LIMITE_VIDEO_MB = 120;
+
+      // O navegador guarda o vídeo em cache; o sufixo força recarregar o novo.
+      function atualizarPreviewVideo() {
+        const player = document.getElementById("videoAtualPreview");
+        const info = document.getElementById("videoAtualInfo");
+        if (!player) return;
+        player.src = `assets/video/convite-video.mp4?t=${Date.now()}`;
+        player.load();
+        player.addEventListener("loadedmetadata", () => {
+          const { videoWidth: w, videoHeight: h, duration: d } = player;
+          if (info && w && h) {
+            const orientacao = h > w ? "vertical" : "horizontal";
+            info.textContent = `${w}×${h} (${orientacao}) · ${Math.round(d)}s`;
+          }
+        }, { once: true });
+      }
+
+      const formVideo = document.getElementById("formVideo");
+      if (formVideo) {
+        formVideo.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const input = document.getElementById("videoFileInput");
+          const feedback = document.getElementById("videoFeedback");
+          const botao = document.getElementById("btnUploadVideo");
+          const wrap = document.getElementById("videoProgressWrap");
+          const barra = document.getElementById("videoProgressBar");
+          const texto = document.getElementById("videoProgressText");
+          const arquivo = input.files && input.files[0];
+
+          const avisar = (msg, cor) => {
+            feedback.textContent = msg;
+            feedback.style.color = cor;
+          };
+
+          if (!arquivo) return avisar("Escolha um arquivo de vídeo.", "#b91c1c");
+          if (arquivo.size > LIMITE_VIDEO_MB * 1024 * 1024) {
+            return avisar(`O arquivo tem ${(arquivo.size / 1048576).toFixed(1)} MB e o limite é ${LIMITE_VIDEO_MB} MB.`, "#b91c1c");
+          }
+
+          const senha = sessionStorage.getItem("isadora_admin_pass") || "";
+          if (!senha) return avisar("Sessão expirada. Entre no painel de novo.", "#b91c1c");
+
+          // XMLHttpRequest em vez de fetch: ele informa o progresso do envio,
+          // que importa num arquivo de dezenas de MB.
+          const xhr = new XMLHttpRequest();
+          xhr.open("POST", "/api/video");
+          xhr.setRequestHeader("Content-Type", arquivo.type || "video/mp4");
+          xhr.setRequestHeader("X-Admin-Password", senha);
+
+          botao.disabled = true;
+          wrap.style.display = "block";
+          avisar("", "");
+
+          xhr.upload.addEventListener("progress", (ev) => {
+            if (!ev.lengthComputable) return;
+            const pct = Math.round((ev.loaded / ev.total) * 100);
+            barra.style.width = pct + "%";
+            texto.textContent = `Enviando... ${pct}%`;
+          });
+
+          xhr.addEventListener("load", () => {
+            botao.disabled = false;
+            wrap.style.display = "none";
+            barra.style.width = "0%";
+            let resposta = {};
+            try { resposta = JSON.parse(xhr.responseText); } catch (err) {}
+
+            if (xhr.status === 200 && resposta.success) {
+              avisar("Vídeo substituído. O convite já mostra o novo.", "#15803d");
+              input.value = "";
+              atualizarPreviewVideo();
+            } else if (xhr.status === 401) {
+              avisar("Senha de admin recusada pelo servidor.", "#b91c1c");
+            } else if (xhr.status === 503) {
+              avisar("Servidor sem conexão com o banco, então não dá para conferir a senha.", "#b91c1c");
+            } else {
+              avisar("Falha no envio: " + (resposta.error || `erro ${xhr.status}`), "#b91c1c");
+            }
+          });
+
+          xhr.addEventListener("error", () => {
+            botao.disabled = false;
+            wrap.style.display = "none";
+            avisar("Não foi possível falar com o servidor.", "#b91c1c");
+          });
+
+          xhr.send(arquivo);
+        });
+      }
 
       // ----------------------------------------------------------------------
       // 3. GESTÃO DE CONFIRMAÇÕES (RSVP)
@@ -949,6 +1110,25 @@
       const giftsTableBody = document.getElementById("giftsTableBody");
       const adminGiftFilter = document.getElementById("adminGiftFilter");
 
+      // Nomes e telefones vem dos convidados e entram via innerHTML.
+      function escaparHtml(valor) {
+        return String(valor ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // Um presente pode ter varios compradores. Cai no campo antigo de
+      // reserva unica quando a API nao devolveu a lista.
+      function listarCompradores(gift) {
+        if (Array.isArray(gift.compradores) && gift.compradores.length) {
+          return gift.compradores;
+        }
+        return gift.reservadoPor?.nome ? [gift.reservadoPor] : [];
+      }
+
       function renderGiftsTable() {
         const gifts = getGiftsData();
         const filterVal = adminGiftFilter.value;
@@ -995,7 +1175,8 @@
         giftsTableBody.innerHTML = "";
         filtered.forEach(gift => {
           const isDivided = gift.tipo === "rachar";
-          const isClaimed = gift.tipo === "pessoal" && gift.status === "reservado";
+          const compradores = listarCompradores(gift);
+          const isClaimed = gift.tipo === "pessoal" && compradores.length > 0;
           const totalVal = gift.valorTotal || 1;
           const raisedVal = gift.arrecadado || 0;
           const remaining = Math.max(0, totalVal - raisedVal);
@@ -1027,8 +1208,15 @@
               ` : `
                 <div style="font-size: 11px;">
                   ${isClaimed ? `
-                    <span style="color: #e5243b; font-weight: 700;">💖 Reservado por ${gift.reservadoPor?.nome || 'Convidado'}</span>
-                    <div style="font-size: 10px; color: #64748b;">${gift.reservadoPor?.telefone || ''}</div>
+                    <span style="color: #e5243b; font-weight: 700;">💖 ${compradores.length} ${compradores.length === 1 ? 'vai levar' : 'vão levar'}</span>
+                    <ul class="admin-buyers-list">
+                      ${compradores.map(c => `
+                        <li>
+                          <span>${escaparHtml(c.nome || 'Convidado')}${c.telefone ? ` · ${escaparHtml(c.telefone)}` : ''}</span>
+                          ${c.id ? `<button type="button" class="btn-del-buyer" data-res-id="${escaparHtml(c.id)}" title="Remover esta confirmação">✕</button>` : ''}
+                        </li>
+                      `).join('')}
+                    </ul>
                   ` : '<span style="color: #16a34a; font-weight: 700;">✨ Disponível</span>'}
                 </div>
               `}
@@ -1326,20 +1514,47 @@
           return;
         }
 
+        // Remove a confirmacao de um convidado sem mexer nas dos outros.
+        const btnDelBuyer = e.target.closest(".btn-del-buyer");
+        if (btnDelBuyer) {
+          const resId = btnDelBuyer.dataset.resId;
+          if (confirm("Remover esta confirmação de compra?")) {
+            fetch(`/api/gifts/reserve?id=${encodeURIComponent(resId)}`, { method: "DELETE" })
+              .then(res => res.json())
+              .then(data => {
+                if (!data.success) throw new Error(data.error || "Falha ao remover.");
+                loadGiftsData();
+              })
+              .catch(err => alert("Não foi possível remover: " + err.message));
+          }
+          return;
+        }
+
         const btnFree = e.target.closest(".btn-free-reserve");
         if (btnFree) {
-          if (confirm("Liberar este presente para que outro convidado possa escolher?")) {
+          if (confirm("Liberar este presente, apagando todas as confirmações de compra?")) {
             const gifts = getGiftsData();
             const g = gifts.find(item => item.id === btnFree.dataset.id);
             if (g) {
+              // Apaga no banco cada confirmacao antes de zerar o presente,
+              // senao elas voltariam no proximo carregamento da API.
+              const pendentes = listarCompradores(g)
+                .filter(c => c.id)
+                .map(c => fetch(`/api/gifts/reserve?id=${encodeURIComponent(c.id)}`, { method: "DELETE" }));
+
               g.status = "disponivel";
               g.reservadoPor = null;
+              g.compradores = [];
               saveGiftsData(gifts);
-              fetch("/api/gifts", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(g)
-              }).catch(() => {});
+
+              Promise.allSettled(pendentes)
+                .then(() => fetch("/api/gifts", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(g)
+                }))
+                .then(() => loadGiftsData())
+                .catch(() => {});
             }
           }
           return;

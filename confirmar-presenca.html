@@ -2,12 +2,13 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Confirmar Presença no Site | 1º Aninho da Isadora</title>
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍎</text></svg>">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css?v=1">
   <style>
     /* Otimização Específica para Tela Única Mobile Sem Rolagem */
     html, body {
@@ -77,9 +78,11 @@
         margin-bottom: 3px !important;
       }
       .form-compact-group .form-input {
-        min-height: 40px !important;
-        padding: 6px 12px !important;
-        font-size: 13px !important;
+        /* 16px evita o zoom automatico do Safari no iOS ao focar o campo,
+           e 46px deixa o alvo confortavel para o dedo. */
+        min-height: 46px !important;
+        padding: 8px 12px !important;
+        font-size: 16px !important;
         border-radius: 12px !important;
       }
       .attendance-compact-row {
@@ -109,9 +112,10 @@
         gap: 2px;
       }
       .counter-btn-mini {
-        width: 28px;
-        height: 28px;
-        min-width: 28px;
+        /* Era 28px: pequeno demais para o dedo num botao usado varias vezes. */
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
         border-radius: 50%;
         border: none;
         background: var(--gradient-golden-sun);
@@ -341,10 +345,10 @@
       </p>
 
       <div style="display: flex; flex-direction: column; gap: 8px;">
-        <a href="localizacao.html" class="btn-submit-action" style="background: var(--gradient-disney-blue); font-size: 14px; min-height: 42px;">
+        <a href="localizacao.html" class="btn-submit-action" style="background: var(--gradient-disney-blue); font-size: 14px; min-height: 44px;">
           <span>📍</span> Ver Local da Festa no Mapa
         </a>
-        <a href="index.html" class="btn-submit-action" style="background: var(--gradient-golden-sun); color: #78350f; font-size: 14px; min-height: 42px;">
+        <a href="index.html" class="btn-submit-action" style="background: var(--gradient-golden-sun); color: #78350f; font-size: 14px; min-height: 44px;">
           <span>←</span> Voltar para o Convite
         </a>
       </div>
@@ -372,10 +376,10 @@
       </p>
 
       <div style="display: flex; flex-direction: column; gap: 8px;">
-        <a href="sugestao-presentes.html" class="btn-submit-action" style="background: var(--gradient-apple-red); font-size: 13px; min-height: 40px;">
+        <a href="sugestao-presentes.html" class="btn-submit-action" style="background: var(--gradient-apple-red); font-size: 13px; min-height: 44px;">
           <span>🎁</span> Enviar um Mimo para a Princesa
         </a>
-        <a href="index.html" class="btn-submit-action" style="background: rgba(0,0,0,0.08); color: var(--text-primary); font-size: 13px; min-height: 40px; border: 1.5px solid #cbd5e1;">
+        <a href="index.html" class="btn-submit-action" style="background: rgba(0,0,0,0.08); color: var(--text-primary); font-size: 13px; min-height: 44px; border: 1.5px solid #cbd5e1;">
           <span>←</span> Voltar para o Convite
         </a>
       </div>

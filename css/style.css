@@ -3582,3 +3582,115 @@ img {
   }
 }
 
+
+/* ---------------------------------------------------------------------------
+   Aviso de quem ja vai levar um presente
+   Substitui o antigo .gift-claimed-badge, que bloqueava o item. Agora o aviso
+   e informativo e o botao de confirmar segue abaixo, porque mais de uma
+   pessoa pode levar o mesmo presente.
+   --------------------------------------------------------------------------- */
+.gift-buyers-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  border: 1.5px solid #fcd34d;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 11.5px;
+  line-height: 1.35;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.gift-buyers-note strong {
+  color: #b45309;
+}
+
+/* ---------------------------------------------------------------------------
+   Painel admin: cartao e lista de compradores
+   --------------------------------------------------------------------------- */
+.admin-card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 2px solid #e2e8f0;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+/* Quem confirmou que vai levar o presente, com o X para o admin desfazer. */
+.admin-buyers-list {
+  list-style: none;
+  margin: 4px 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.admin-buyers-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.5px;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.btn-del-buyer {
+  flex: none;
+  /* 28px e pequeno para o dedo, entao o alvo real cresce por um pseudo-elemento
+     invisivel, sem empurrar o layout da tabela. */
+  position: relative;
+  width: 20px;
+  height: 20px;
+  line-height: 1;
+  border-radius: 6px;
+  border: 1px solid #fca5a5;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-del-buyer::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+.btn-del-buyer:hover {
+  background: #fecaca;
+}
+
+/* ---------------------------------------------------------------------------
+   Celular: a navegacao do admin rola na horizontal e some a barra de rolagem,
+   entao os botoes encolhem e quebram em duas linhas em vez de ficarem
+   escondidos fora da tela.
+   --------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .admin-nav-tabs {
+    flex-wrap: wrap;
+    gap: 6px;
+    overflow-x: visible;
+  }
+
+  .admin-tab-btn {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 11.5px;
+    min-height: 44px;
+  }
+
+  .admin-card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+}

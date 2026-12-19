@@ -214,19 +214,19 @@
         <div style="background: #fefce8; border: 1.5px solid var(--disney-yellow-bright); border-radius: 14px; padding: 8px 3px; text-align: center; box-sizing: border-box;">
           <div style="font-size: 18px; margin-bottom: 2px;">👗</div>
           <div style="font-size: 10px; text-transform: uppercase; color: #78350f; font-weight: 700;">Roupinha</div>
-          <div id="sizeClothes" style="font-size: 11.5px; font-weight: 700; color: var(--disney-red); margin-top: 1px; line-height: 1.25; word-break: break-word;">1 ano</div>
+          <div id="sizeClothes" style="font-size: 11.5px; font-weight: 700; color: var(--disney-red); margin-top: 1px; line-height: 1.25; word-break: break-word;">2/3 anos</div>
         </div>
 
         <div style="background: #fefce8; border: 1.5px solid var(--disney-yellow-bright); border-radius: 14px; padding: 8px 3px; text-align: center; box-sizing: border-box;">
           <div style="font-size: 18px; margin-bottom: 2px;">👟</div>
           <div style="font-size: 10px; text-transform: uppercase; color: #78350f; font-weight: 700;">Sapatinho</div>
-          <div id="sizeShoes" style="font-size: 11.5px; font-weight: 700; color: var(--disney-blue); margin-top: 1px; line-height: 1.25; word-break: break-word;">Nº 19 ou 20</div>
+          <div id="sizeShoes" style="font-size: 11.5px; font-weight: 700; color: var(--disney-blue); margin-top: 1px; line-height: 1.25; word-break: break-word;">Nº 21 ou 22</div>
         </div>
 
         <div style="background: #fefce8; border: 1.5px solid var(--disney-yellow-bright); border-radius: 14px; padding: 8px 3px; text-align: center; box-sizing: border-box;">
-          <div style="font-size: 18px; margin-bottom: 2px;">🍼</div>
-          <div style="font-size: 10px; text-transform: uppercase; color: #78350f; font-weight: 700;">Fraldinha</div>
-          <div id="sizeDiapers" style="font-size: 11.5px; font-weight: 700; color: #16a34a; margin-top: 1px; line-height: 1.25; word-break: break-word;">Tamanho G</div>
+          <div style="font-size: 18px; margin-bottom: 2px;">🧸</div>
+          <div style="font-size: 10px; text-transform: uppercase; color: #78350f; font-weight: 700;">Brinquedo</div>
+          <div id="sizeToys" style="font-size: 11.5px; font-weight: 700; color: #16a34a; margin-top: 1px; line-height: 1.25; word-break: break-word;">Variados</div>
         </div>
       </div>
 
@@ -496,18 +496,40 @@
       const STORAGE_KEY = "isadora_gifts_list";
 
       // 1. Chave Pix e tamanhos do config
-      let officialPixKey = "isadora.1ano@exemplo.com";
+      let officialPixKey = "";
+
+      // Mostra a chave Pix, ou avisa que ainda nao foi definida em vez de exibir
+      // um placeholder que o convidado poderia copiar por engano.
+      function renderPixKey(chave, titular, banco) {
+        officialPixKey = (chave || "").trim();
+        const box = document.getElementById("splitPixKeyBox");
+        const ben = document.getElementById("pixBeneficiaryLabel");
+        const btn = document.getElementById("btnCopySplitPix");
+        const temChave = officialPixKey !== "";
+
+        if (box) box.textContent = temChave ? officialPixKey : "Chave Pix ainda não definida";
+        if (ben) {
+          const partes = [titular, banco].filter(Boolean);
+          ben.textContent = temChave && partes.length ? `Titular: ${partes.join(" • ")}` : "";
+        }
+        if (btn) {
+          btn.disabled = !temChave;
+          btn.style.opacity = temChave ? "" : "0.5";
+          btn.style.cursor = temChave ? "" : "not-allowed";
+        }
+      }
+
+      renderPixKey("", "", "");
+
       if (window.CONVITE_CONFIG && window.CONVITE_CONFIG.presentes) {
         const p = window.CONVITE_CONFIG.presentes;
         if (p.tamanhos) {
-          document.getElementById("sizeClothes").textContent = p.tamanhos.roupa || "1 ano";
-          document.getElementById("sizeShoes").textContent = p.tamanhos.calcado || "19/20";
-          document.getElementById("sizeDiapers").textContent = p.tamanhos.fralda || "Tam G";
+          document.getElementById("sizeClothes").textContent = p.tamanhos.roupa || "2/3 anos";
+          document.getElementById("sizeShoes").textContent = p.tamanhos.calcado || "21/22";
+          document.getElementById("sizeToys").textContent = p.tamanhos.brinquedo || "Variados";
         }
-        if (p.pix && p.pix.chave) {
-          officialPixKey = p.pix.chave;
-          document.getElementById("splitPixKeyBox").textContent = p.pix.chave;
-          document.getElementById("pixBeneficiaryLabel").textContent = `Titular: ${p.pix.titular || 'Isadora Louise'} • ${p.pix.banco || 'Poupança Real'}`;
+        if (p.pix) {
+          renderPixKey(p.pix.chave, p.pix.titular, p.pix.banco);
         }
 
         // Categorias informativas
@@ -542,11 +564,7 @@
           if (data && data.success && data.info) {
             const info = data.info;
             if (info.chavePix) {
-              officialPixKey = info.chavePix;
-              const box = document.getElementById("splitPixKeyBox");
-              if (box) box.textContent = info.chavePix;
-              const ben = document.getElementById("pixBeneficiaryLabel");
-              if (ben) ben.textContent = `Titular: ${info.titularPix || 'Isadora Louise'} • ${info.bancoPix || 'Poupança Real'}`;
+              renderPixKey(info.chavePix, info.titularPix, info.bancoPix);
             }
           }
         })
@@ -806,6 +824,7 @@
       // Copiar chave Pix
       document.getElementById("btnCopySplitPix").addEventListener("click", () => {
         const btn = document.getElementById("btnCopySplitPix");
+        if (!officialPixKey) return;
         navigator.clipboard.writeText(officialPixKey).then(() => {
           btn.innerHTML = "<span>✅</span> Chave Copiada!";
           btn.style.background = "#22c55e";

@@ -19,38 +19,38 @@ const CONVITE_CONFIG = {
 
   // Data e Horário
   evento: {
-    data: "05/01",
+    data: "17/01",
     diaDaSemana: "domingo",
-    horario: "19:00",
+    horario: "16:30",
     ano: 2027, // Ano do evento para a contagem regressiva
     // Data completa para contagem regressiva ISO (ano, mês 0-indexado, dia, hora, minuto)
-    dataAlvo: new Date(2027, 0, 5, 19, 0, 0),
-    dataTextoCompleto: "Domingo, 05 de Janeiro de 2027 às 19:00h"
+    dataAlvo: new Date(2027, 0, 17, 16, 30, 0),
+    dataTextoCompleto: "Domingo, 17 de Janeiro de 2027 às 16:30h"
   },
 
   // Local da Festa
   local: {
-    nome: "Espaço Real Encantado Buffet Infantil",
-    endereco: "Av. das Flores Mágicas, 777",
-    bairro: "Jardim dos Contos",
-    cidade: "São Paulo",
-    estado: "SP",
-    cep: "01234-567",
-    referencia: "Próximo à Praça Principal - Fácil estacionamento no local",
+    nome: "Rua Mato Grosso, 308",
+    endereco: "Rua Mato Grosso, 308",
+    bairro: "Monte Castelo",
+    cidade: "Campina Grande",
+    estado: "PB",
+    cep: "",
+    referencia: "",
     // Link direto do Google Maps para abrir no app/navegador
-    googleMapsUrl: "https://maps.google.com/?q=Av.+Paulista,+1000+-+Bela+Vista,+São+Paulo+-+SP",
+    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Mato+Grosso%2C+308+-+Monte+Castelo%2C+Campina+Grande+-+PB",
     // Link do Waze
-    wazeUrl: "https://waze.com/ul?q=Av.+Paulista,+1000+-+Bela+Vista,+São+Paulo+-+SP",
+    wazeUrl: "https://waze.com/ul?q=Rua%20Mato%20Grosso%2C%20308%2C%20Monte%20Castelo%2C%20Campina%20Grande%2C%20PB",
     // Link do Uber (abre app do Uber com destino pré-preenchido)
-    uberUrl: "https://m.uber.com/ul/?action=setPickup&dropoff[formatted_address]=Av.+Paulista,+1000+-+São+Paulo",
+    uberUrl: "https://m.uber.com/ul/?action=setPickup&dropoff%5Bformatted_address%5D=Rua%20Mato%20Grosso%2C%20308%20-%20Monte%20Castelo%2C%20Campina%20Grande%20-%20PB",
     // Iframe embed para exibição na página de localização
-    mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1066941873133!2d-46.65390548447595!3d-23.564611184681283!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1680000000000!5m2!1spt-BR!2sbr"
+    mapEmbedUrl: "https://www.google.com/maps?q=Rua+Mato+Grosso%2C+308+-+Monte+Castelo%2C+Campina+Grande+-+PB&output=embed"
   },
 
   // WhatsApp para Contato / Informações
   rsvp: {
-    whatsapp: "5511999999999",
-    dataLimite: "28/12",
+    whatsapp: "5583986379126",
+    dataLimite: "10/01",
     mensagemPadrao: "Olá! Gostaria de confirmar presença no aniversário de 1 aninho da Isadora!"
   },
 
@@ -63,24 +63,24 @@ const CONVITE_CONFIG = {
   // Sugestões de Presentes
   presentes: {
     tamanhos: {
-      roupa: "1 ano (12 a 18 meses)",
-      calcado: "Nº 19 ou 20",
-      fralda: "Tamanho G (Pampers ou Huggies)"
+      roupa: "Tamanho 2/3 anos",
+      calcado: "Nº 21 ou 22",
+      brinquedo: "Variados"
     },
     pix: {
-      chave: "isadora.1ano@exemplo.com", // << Altere para a sua chave Pix aqui
-      tipoChave: "E-mail",
-      titular: "Isadora Louise / Mamãe & Papai",
-      banco: "Banco Digital / Poupança Real"
+      chave: "", // << Preencha a chave Pix aqui (ou pelo painel admin)
+      tipoChave: "",
+      titular: "",
+      banco: ""
     },
     categorias: [
       {
         titulo: "👗 Roupinhas Encantadas",
-        descricao: "Tamanho 1 ano (12 a 18 meses) - Vestidinhos, conjuntos leves e confortáveis, macaquinhos e pijaminhas fresquinhos."
+        descricao: "Tamanho 2/3 anos - Vestidinhos, conjuntos leves e confortáveis, macaquinhos e pijaminhas fresquinhos."
       },
       {
         titulo: "👟 Sapatinhos Reais",
-        descricao: "Tamanho Nº 19 e 20 - Sandalinhas macias, tênis de velcro fáceis de calçar e sapatilhas confortáveis."
+        descricao: "Tamanho Nº 21 e 22 - Sandalinhas macias, tênis de velcro fáceis de calçar e sapatilhas confortáveis."
       },
       {
         titulo: "🧸 Brinquedos Educativos",
@@ -144,23 +144,23 @@ const CONVITE_CONFIG = {
       // Presentes Pessoais (Escolher, Comprar e Levar Presencialmente)
       {
         id: "gift-vestido-04",
-        titulo: "Vestidinho Temático Branca de Neve (1 ano)",
+        titulo: "Vestidinho Temático Branca de Neve (2/3 anos)",
         descricao: "Vestidinho de festa com corpete azul real e saia amarela, bem levinho para comemorar.",
         categoria: "Roupinhas",
         tipo: "pessoal",
         imagem: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=500&auto=format&fit=crop&q=80",
-        linkLoja: "https://www.amazon.com.br/s?k=vestido+infantil+branca+de+neve+1+ano",
+        linkLoja: "https://www.amazon.com.br/s?k=vestido+infantil+branca+de+neve+2+3+anos",
         status: "disponivel",
         reservadoPor: null
       },
       {
         id: "gift-sapatinho-05",
-        titulo: "Sapatilha de Verniz Vermelha Real (Nº 19 ou 20)",
+        titulo: "Sapatilha de Verniz Vermelha Real (Nº 21/22)",
         descricao: "Sapatilha macia com fecho fácil, perfeita para combinar com o vestido de princesa.",
         categoria: "Sapatinhos",
         tipo: "pessoal",
         imagem: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500&auto=format&fit=crop&q=80",
-        linkLoja: "https://www.amazon.com.br/s?k=sapatilha+infantil+vermelha+bebe",
+        linkLoja: "https://www.amazon.com.br/s?k=sapatilha+infantil+vermelha+21+22",
         status: "disponivel",
         reservadoPor: null
       },

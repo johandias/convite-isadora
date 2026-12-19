@@ -147,7 +147,7 @@ function initCountdown() {
 
   const targetDate = (window.CONVITE_CONFIG && window.CONVITE_CONFIG.evento)
     ? window.CONVITE_CONFIG.evento.dataAlvo
-    : new Date(2027, 0, 5, 19, 0, 0);
+    : new Date(2027, 0, 17, 16, 30, 0);
 
   function update() {
     const now = new Date().getTime();
@@ -190,8 +190,8 @@ function initCalendarAction() {
     const details = encodeURIComponent("Venha comemorar o primeiro aninho da Isadora em um lindo conto de fadas! Venha com alegria!");
     const location = encodeURIComponent(window.CONVITE_CONFIG ? window.CONVITE_CONFIG.local.nome + ", " + window.CONVITE_CONFIG.local.endereco : "Buffet Infantil");
     
-    // Data no formato YYYYMMDDTHHMMSSZ (05/01/2027 19:00h horário Brasil = 22:00h UTC)
-    const dates = "20270105T220000Z/20270106T020000Z";
+    // Data no formato YYYYMMDDTHHMMSSZ (17/01/2027 16:30h horário Brasil = 19:30h UTC)
+    const dates = "20270117T193000Z/20270117T233000Z";
     const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
 
     window.open(googleUrl, "_blank");

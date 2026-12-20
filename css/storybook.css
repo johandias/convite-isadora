@@ -10,20 +10,26 @@
   position: relative;
   width: 100%;
   padding: 60px 20px 40px;
-  background: radial-gradient(circle at 50% 30%, #4a0d18 0%, #2b060d 60%, #150206 100%);
-  color: #fff;
+  background-color: #dfead3;
+  background-image:
+    radial-gradient(ellipse at 50% 26%, rgba(255, 250, 224, 0.88) 0%, rgba(242, 240, 206, 0.68) 44%, rgba(162, 188, 138, 0.54) 78%, rgba(84, 110, 68, 0.54) 100%),
+    url('../assets/isadora/clareira_encantada_com_macas.webp');
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+  color: var(--ink, #4a372d);
   text-align: center;
   overflow: hidden;
-  box-shadow: inset 0 20px 40px rgba(0,0,0,0.6), 0 20px 50px rgba(0,0,0,0.5);
-  border-top: 3px solid #d4af37;
-  border-bottom: 2px solid #8e1828;
+  box-shadow: inset 0 18px 40px rgba(255, 250, 228, 0.55), 0 16px 36px -18px rgba(72, 88, 52, 0.28);
+  border-top: 3px solid var(--gold-line, #ecdba9);
+  border-bottom: 2px solid #c5d4ae;
 }
 
 .book-intro-curtain::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 0%, rgba(244, 216, 120, 0.18) 0%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 250, 222, 0.72) 0%, transparent 72%);
   pointer-events: none;
 }
 
@@ -32,14 +38,14 @@
   inset: 0;
   pointer-events: none;
   background-image: 
-    radial-gradient(2px 2px at 20% 30%, #ffd700, transparent),
-    radial-gradient(2px 2px at 80% 20%, #fff4d7, transparent),
-    radial-gradient(3px 3px at 45% 70%, #d4af37, transparent),
-    radial-gradient(2px 2px at 65% 80%, #ffd700, transparent);
+    radial-gradient(2.5px 2.5px at 20% 30%, #f4d273, transparent),
+    radial-gradient(3px 3px at 80% 20%, #fffdf0, transparent),
+    radial-gradient(3px 3px at 45% 70%, #c4df9b, transparent),
+    radial-gradient(2px 2px at 65% 80%, #f6e19c, transparent);
   background-repeat: repeat;
   background-size: 200px 200px;
   animation: introSparkleGlow 6s ease-in-out infinite alternate;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 @keyframes introSparkleGlow {
@@ -57,17 +63,17 @@
 .book-intro-badge {
   display: inline-block;
   padding: 6px 18px;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(122, 16, 28, 0.4));
-  border: 1px solid rgba(212, 175, 55, 0.6);
+  background: linear-gradient(135deg, rgba(255, 252, 240, 0.9), rgba(238, 243, 218, 0.86));
+  border: 1px solid rgba(185, 138, 74, 0.48);
   border-radius: 30px;
   font-family: 'Poppins', sans-serif;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 1.5px;
-  color: #f4d878;
+  color: #7c561d;
   text-transform: uppercase;
   margin-bottom: 16px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 14px rgba(72, 88, 52, 0.16);
 }
 
 .book-intro-title {
@@ -75,28 +81,33 @@
   font-size: clamp(24px, 5.5vw, 36px);
   font-weight: 700;
   line-height: 1.3;
-  color: #fffaf0;
+  color: #3b3326;
   margin-bottom: 12px;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+  text-shadow: 0 1px 0 rgba(255, 252, 238, 0.9), 0 2px 10px rgba(255, 248, 220, 0.65);
 }
 
 .book-intro-title span {
   font-family: 'Cinzel Decorative', cursive, serif;
-  color: #f4d878;
   font-weight: 700;
-  background: linear-gradient(135deg, #ffe89e, #d4af37, #fef1cd);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
+  color: #5a3a2a;
+  -webkit-text-fill-color: #5a3a2a;
+  background: #fde8b2;
+  padding: 2px 10px;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-shadow: none;
+  line-height: 1.45;
 }
 
 .book-intro-subtitle {
   font-family: 'Poppins', sans-serif;
   font-size: 15px;
-  color: #e8d7b8;
+  color: #464b35;
   margin-bottom: 24px;
-  font-weight: 400;
-  letter-spacing: 0.5px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 0 rgba(255, 252, 238, 0.75);
 }
 
 .book-intro-scroll-indicator {
@@ -105,16 +116,16 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  color: #f4d878;
+  color: #8a611e;
 }
 
 .scroll-mouse-icon {
   width: 24px;
   height: 38px;
-  border: 2px solid #d4af37;
+  border: 2px solid #9f752b;
   border-radius: 14px;
   position: relative;
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+  box-shadow: 0 0 12px rgba(244, 210, 115, 0.35);
 }
 
 .scroll-wheel {
@@ -124,7 +135,7 @@
   transform: translateX(-50%);
   width: 4px;
   height: 8px;
-  background: #f4d878;
+  background: #8a611e;
   border-radius: 2px;
   animation: mouseWheelSlide 1.8s ease-in-out infinite;
 }
@@ -154,7 +165,7 @@
   position: relative;
   /* Altura proporcional aos 12 passos para rolagem suave */
   height: 1200vh;
-  background: #1a050a;
+  background: #e4ebd5;
   box-sizing: border-box;
 }
 
@@ -178,9 +189,13 @@
 .book-stage-backdrop {
   position: absolute;
   inset: 0;
-  background: 
-    radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.16) 0%, rgba(122, 16, 28, 0.3) 40%, rgba(21, 2, 6, 0.95) 90%),
-    linear-gradient(180deg, #24050d 0%, #150207 100%);
+  background-color: #dce6cc;
+  background-image:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 251, 230, 0.82) 0%, rgba(235, 239, 206, 0.64) 46%, rgba(146, 174, 124, 0.56) 82%, rgba(76, 102, 62, 0.54) 100%),
+    url('../assets/isadora/clareira_encantada_com_macas.webp');
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
   pointer-events: none;
   z-index: 1;
 }
@@ -190,14 +205,14 @@
   position: absolute;
   inset: 0;
   background-image: 
-    radial-gradient(1.5px 1.5px at 15% 25%, #f4d878, transparent),
-    radial-gradient(2px 2px at 75% 35%, #ffd700, transparent),
-    radial-gradient(1px 1px at 35% 65%, #fff4d7, transparent),
-    radial-gradient(2px 2px at 85% 75%, #f4d878, transparent),
-    radial-gradient(2.5px 2.5px at 50% 85%, #ffd700, transparent);
+    radial-gradient(2px 2px at 15% 25%, #f4d273, transparent),
+    radial-gradient(2.5px 2.5px at 75% 35%, #fffdf0, transparent),
+    radial-gradient(2px 2px at 35% 65%, #c4df9b, transparent),
+    radial-gradient(2px 2px at 85% 75%, #f6e19c, transparent),
+    radial-gradient(2.5px 2.5px at 50% 85%, #f4d273, transparent);
   background-size: 260px 260px;
   animation: floatingGlitters 8s ease-in-out infinite alternate;
-  opacity: 0.65;
+  opacity: 0.78;
 }
 
 @keyframes floatingGlitters {
@@ -213,7 +228,7 @@
   transform: translateX(-50%);
   width: min(88vw, 480px);
   height: 40px;
-  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 50%, transparent 80%);
+  background: radial-gradient(ellipse at 50% 50%, rgba(48, 62, 36, 0.34) 0%, rgba(48, 62, 36, 0.14) 50%, transparent 80%);
   filter: blur(12px);
   z-index: 2;
   pointer-events: none;
@@ -241,11 +256,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(43, 6, 13, 0.85);
-  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: rgba(255, 252, 242, 0.88);
+  border: 1px solid rgba(185, 138, 74, 0.52);
   border-radius: 20px;
   padding: 4px 14px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  box-shadow: 0 4px 15px rgba(72, 88, 52, 0.18);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -254,13 +269,13 @@
   font-family: 'Poppins', sans-serif;
   font-size: 11.5px;
   font-weight: 700;
-  color: #f4d878;
+  color: #7c561d;
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
 
 .book-chapter-separator {
-  color: rgba(212, 175, 55, 0.4);
+  color: rgba(185, 138, 74, 0.5);
   font-size: 10px;
 }
 
@@ -268,7 +283,7 @@
   font-family: 'Playfair Display', serif;
   font-size: 13px;
   font-weight: 600;
-  color: #fffaf0;
+  color: #3b3326;
   max-width: 240px;
   white-space: nowrap;
   overflow: hidden;
@@ -288,15 +303,15 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(212, 175, 55, 0.25);
-  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(130, 158, 102, 0.35);
+  border: 1px solid rgba(124, 86, 29, 0.38);
   transition: all 0.3s ease;
 }
 
 .book-step-dot.active {
-  background: #f4d878;
+  background: #d4af37;
   transform: scale(1.35);
-  box-shadow: 0 0 8px #f4d878;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.55);
   border-color: #fff;
 }
 
@@ -796,26 +811,26 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: rgba(43, 6, 13, 0.85);
+  background: rgba(255, 252, 242, 0.9);
   border: 1.5px solid #d4af37;
-  color: #f4d878;
+  color: #7c561d;
   font-size: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 30;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  box-shadow: 0 4px 15px rgba(72, 88, 52, 0.24);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   transition: all 0.25s ease;
 }
 
 .book-nav-arrow:hover {
-  background: #7a101c;
-  color: #fff;
+  background: #fff6dc;
+  color: #4a372d;
   transform: translateY(-50%) scale(1.1);
-  box-shadow: 0 0 15px #d4af37;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.45);
 }
 
 .book-nav-arrow.nav-prev {
@@ -840,28 +855,34 @@
   position: relative;
   width: 100%;
   padding: 56px 20px 64px;
-  background: radial-gradient(circle at 50% 70%, #4a0d18 0%, #2b060d 60%, #150206 100%);
-  color: #fff;
+  background-color: #dfead3;
+  background-image:
+    radial-gradient(ellipse at 50% 70%, rgba(255, 250, 224, 0.88) 0%, rgba(242, 240, 206, 0.68) 44%, rgba(162, 188, 138, 0.56) 78%, rgba(84, 110, 68, 0.56) 100%),
+    url('../assets/isadora/clareira_encantada_com_macas.webp');
+  background-size: cover;
+  background-position: center 78%;
+  background-repeat: no-repeat;
+  color: var(--ink, #4a372d);
   text-align: center;
   overflow: hidden;
-  box-shadow: inset 0 20px 40px rgba(0,0,0,0.6);
-  border-top: 2px solid #8e1828;
-  border-bottom: 3px solid #d4af37;
+  box-shadow: inset 0 18px 40px rgba(255, 250, 228, 0.55);
+  border-top: 2px solid #c5d4ae;
+  border-bottom: 3px solid var(--gold-line, #ecdba9);
 }
 
 .book-outro-quote {
   font-family: 'Playfair Display', serif;
   font-size: clamp(18px, 4vw, 24px);
   font-style: italic;
-  color: #f4d878;
+  color: #7c561d;
   margin-bottom: 10px;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  text-shadow: 0 1px 0 rgba(255, 252, 238, 0.9);
 }
 
 .book-outro-sub {
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
-  color: #e8d7b8;
+  color: #464b35;
   margin: 0 auto 24px;
   max-width: 520px;
 }
@@ -903,18 +924,17 @@
   min-height: 92px;
   padding: 17px 18px 42px;
   border-radius: 8px;
-  border: 2px solid rgba(244,216,120,0.72);
+  border: 2px solid rgba(185,138,74,0.52);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05) 46%, rgba(0,0,0,0.16)),
-    linear-gradient(145deg, rgba(122,16,28,0.92), rgba(42,5,13,0.9));
-  color: #fff8de;
+    linear-gradient(180deg, rgba(255,253,244,0.94), rgba(244,246,232,0.92));
+  color: #3b3326;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
   box-shadow:
-    0 16px 35px rgba(0,0,0,0.34),
-    inset 0 1px 0 rgba(255,255,255,0.24),
-    inset 0 -4px 0 rgba(0,0,0,0.22);
+    0 12px 26px rgba(72,88,52,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.85),
+    inset 0 -3px 0 rgba(162,188,138,0.28);
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -922,7 +942,7 @@
   content: '';
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(255,255,255,0.18);
+  border: 1px solid rgba(185,138,74,0.22);
   border-radius: 5px;
   pointer-events: none;
 }
@@ -930,12 +950,12 @@
 .book-final-action:hover,
 .book-final-action:focus-visible {
   transform: translateY(-4px);
-  border-color: #f4d878;
+  border-color: #d4af37;
   box-shadow:
-    0 22px 44px rgba(0,0,0,0.46),
-    0 0 20px rgba(244,216,120,0.22),
-    inset 0 1px 0 rgba(255,255,255,0.28),
-    inset 0 -5px 0 rgba(0,0,0,0.28);
+    0 16px 32px rgba(72,88,52,0.24),
+    0 0 18px rgba(244,210,115,0.26),
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    inset 0 -4px 0 rgba(162,188,138,0.34);
   outline: none;
 }
 
@@ -964,7 +984,7 @@
   font-family: 'Cinzel Decorative', serif;
   font-size: 14px;
   line-height: 1.2;
-  color: #f4d878;
+  color: #8f6524;
 }
 
 .book-final-action small {
@@ -973,7 +993,7 @@
   font-family: 'Poppins', sans-serif;
   font-size: 12px;
   line-height: 1.35;
-  color: #efe0c2;
+  color: #5b6870;
 }
 
 .book-final-action-cta {
@@ -988,12 +1008,12 @@
   padding: 3px 10px;
   border-radius: 999px;
   background: #f4d878;
-  color: #3b060d;
+  color: #4a372d;
   font-family: 'Poppins', sans-serif;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.2px;
-  box-shadow: 0 3px 0 rgba(122,16,28,0.45);
+  box-shadow: 0 3px 0 rgba(185,138,74,0.35);
 }
 
 .book-final-confirm {

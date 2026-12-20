@@ -9,13 +9,52 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css?v=1">
-  <link rel="stylesheet" href="css/theme.css?v=1">
+  <link rel="stylesheet" href="css/theme.css?v=2">
   <style>
-    /* Otimização Específica para Tela Única Mobile Sem Rolagem */
+    /* Tema harmonizado com a guia principal (clareira dourada) */
     html, body {
       height: 100%;
       min-height: 100dvh;
       overflow-x: hidden;
+    }
+
+    body {
+      background-color: #dfead3;
+      background-image:
+        linear-gradient(180deg, rgba(255, 251, 232, 0.42) 0%, rgba(235, 241, 214, 0.36) 52%, rgba(86, 112, 66, 0.38) 100%),
+        url('assets/isadora/clareira_encantada_com_macas.webp');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .sunbeams-bg {
+      opacity: 0.28;
+    }
+
+    .top-nav-bar {
+      background: rgba(255, 252, 240, 0.88);
+      border-bottom: 1.5px solid #d9be7a;
+      box-shadow: 0 8px 22px -16px rgba(72, 88, 52, 0.35);
+    }
+
+    .brand-crest,
+    .brand-crest-text {
+      color: #7c561d;
+    }
+
+    .floating-action-btn {
+      background: linear-gradient(180deg, #eef5e1 0%, #d9e7bf 100%);
+      border: 1.5px solid #d8be74;
+      color: #3c4628;
+      box-shadow: 0 4px 10px -6px rgba(62, 74, 38, 0.35);
+    }
+
+    .floating-action-btn:hover {
+      background: linear-gradient(180deg, #f5faec 0%, #e2eecc 100%);
+      border-color: #c9ab59;
+      color: #2f381f;
     }
 
     .single-screen-rsvp-container {
@@ -28,9 +67,117 @@
       justify-content: center;
       min-height: calc(100vh - 100px);
     }
+
     .single-screen-rsvp-card {
       width: 100%;
       box-sizing: border-box;
+      background: linear-gradient(180deg, rgba(255, 253, 245, 0.94) 0%, rgba(248, 246, 232, 0.92) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid #d9be7a;
+      box-shadow: 0 20px 44px -22px rgba(56, 70, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .rsvp-header-compact {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .rsvp-header-compact .subpage-title {
+      color: #7c561d;
+      text-align: center;
+      text-shadow: 0 1px 0 rgba(255, 255, 245, 0.9);
+    }
+
+    .rsvp-header-compact .subpage-subtitle {
+      color: #567041;
+      text-align: center;
+    }
+
+    .rsvp-header-compact p {
+      color: #4f4a37 !important;
+      text-align: center;
+    }
+
+    .rsvp-header-compact #rsvpDeadline {
+      color: #9a6b19 !important;
+    }
+
+    .form-compact-group .form-label {
+      color: #4a372d;
+    }
+
+    .form-compact-group .form-input {
+      background: rgba(255, 254, 249, 0.95);
+      border: 1.5px solid #d7cfa8;
+      color: #3f3528;
+    }
+
+    .form-compact-group .form-input::placeholder {
+      color: #928a70;
+    }
+
+    .form-compact-group .form-input:focus {
+      border-color: #94b06b;
+      box-shadow: 0 0 0 3px rgba(164, 194, 118, 0.28);
+      outline: none;
+    }
+
+    .radio-card.attendance-btn-radio {
+      background: rgba(255, 254, 248, 0.92);
+      border: 1.5px solid #d7cfa8;
+      color: #4a372d;
+    }
+
+    .radio-card.attendance-btn-radio .radio-card-title {
+      color: #4a372d;
+    }
+
+    .radio-card.attendance-btn-radio.active {
+      background: linear-gradient(180deg, #eef5e1 0%, #d9e7bf 100%);
+      border: 1.5px solid #94b06b;
+      box-shadow: 0 6px 14px -10px rgba(62, 74, 38, 0.45);
+    }
+
+    .radio-card.attendance-btn-radio.active .radio-card-title {
+      color: #2f3b21;
+    }
+
+    .counter-compact-row {
+      background: rgba(244, 247, 232, 0.92);
+      border: 1.5px solid #d7cfa8;
+      border-radius: 16px;
+    }
+
+    .counter-unit-box span {
+      color: #4a372d;
+    }
+
+    .counter-btn-mini {
+      background: linear-gradient(180deg, #fffcf0 0%, #f5ecd0 100%);
+      border: 1.5px solid #d8be74;
+      color: #7c561d;
+      font-weight: 700;
+    }
+
+    .counter-btn-mini:hover {
+      background: linear-gradient(180deg, #eef5e1 0%, #d9e7bf 100%);
+      color: #2f3b21;
+      border-color: #94b06b;
+    }
+
+    .btn-submit-action.btn-rsvp-main-action {
+      background: linear-gradient(180deg, #eef5e1 0%, #d4e3b8 55%, #bed49b 100%);
+      border: 2px solid #c9ab59;
+      color: #2f3b21;
+      text-shadow: 0 1px 0 rgba(255, 255, 245, 0.75);
+      box-shadow: 0 12px 24px -14px rgba(56, 70, 38, 0.55), 0 4px 10px -6px rgba(201, 171, 89, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-submit-action.btn-rsvp-main-action:hover {
+      background: linear-gradient(180deg, #f5faec 0%, #e1eecc 55%, #cfe0b0 100%);
+      border-color: #b9963f;
+      color: #243018;
     }
 
     @media (max-width: 600px) {
@@ -288,19 +435,19 @@
           <div class="counter-compact-row">
             <!-- Adultos -->
             <div class="counter-unit-box">
-              <span style="font-size: 11px; font-weight: 700; color: #78350f;">👥 Adultos:</span>
+              <span style="font-size: 11px; font-weight: 700; color: #4a372d;">👥 Adultos:</span>
               <div style="display: flex; align-items: center; gap: 4px;">
                 <button type="button" class="counter-btn-mini" id="btnMinusAdults">-</button>
-                <span id="valAdults" style="font-size: 15px; font-weight: 800; min-width: 14px; text-align: center; color: var(--text-primary);">1</span>
+                <span id="valAdults" style="font-size: 15px; font-weight: 800; min-width: 14px; text-align: center; color: #3f3528;">1</span>
                 <button type="button" class="counter-btn-mini" id="btnPlusAdults">+</button>
               </div>
             </div>
             <!-- Crianças -->
             <div class="counter-unit-box">
-              <span style="font-size: 11px; font-weight: 700; color: #78350f;">👶 Crianças:</span>
+              <span style="font-size: 11px; font-weight: 700; color: #4a372d;">👶 Crianças:</span>
               <div style="display: flex; align-items: center; gap: 4px;">
                 <button type="button" class="counter-btn-mini" id="btnMinusKids">-</button>
-                <span id="valKids" style="font-size: 15px; font-weight: 800; min-width: 14px; text-align: center; color: var(--text-primary);">0</span>
+                <span id="valKids" style="font-size: 15px; font-weight: 800; min-width: 14px; text-align: center; color: #3f3528;">0</span>
                 <button type="button" class="counter-btn-mini" id="btnPlusKids">+</button>
               </div>
             </div>

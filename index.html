@@ -23,9 +23,9 @@
   <link rel="stylesheet" href="css/animations.css?v=2.5">
   <link rel="stylesheet" href="css/style.css?v=2.5">
   <link rel="stylesheet" href="css/fairytale.css?v=2.5">
-  <link rel="stylesheet" href="css/storybook.css?v=2.6">
+  <link rel="stylesheet" href="css/storybook.css?v=2.9">
   <link rel="stylesheet" href="css/mobile.css?v=1">
-  <link rel="stylesheet" href="css/theme.css?v=1">
+  <link rel="stylesheet" href="css/theme.css?v=3">
   <link rel="preload" as="image" href="assets/isadora/book/00_capa_livro_isadora-480.avif" imagesrcset="assets/isadora/book/00_capa_livro_isadora-480.avif 480w, assets/isadora/book/00_capa_livro_isadora-768.avif 768w, assets/isadora/book/00_capa_livro_isadora.avif 1024w" imagesizes="(max-width: 480px) 92vw, (max-width: 768px) 85vw, 700px" type="image/avif" fetchpriority="high">
   <link rel="preload" as="image" href="assets/isadora/book/01_folha_rosto_isadora-480.avif" imagesrcset="assets/isadora/book/01_folha_rosto_isadora-480.avif 480w, assets/isadora/book/01_folha_rosto_isadora-768.avif 768w, assets/isadora/book/01_folha_rosto_isadora.avif 1086w" imagesizes="(max-width: 480px) 92vw, (max-width: 768px) 85vw, 700px" type="image/avif" fetchpriority="high">
   <link rel="preload" as="image" href="assets/isadora/book/02_era_uma_vez_no_bosque-480.avif" imagesrcset="assets/isadora/book/02_era_uma_vez_no_bosque-480.avif 480w, assets/isadora/book/02_era_uma_vez_no_bosque-768.avif 768w, assets/isadora/book/02_era_uma_vez_no_bosque.avif 1086w" imagesizes="(max-width: 480px) 92vw, (max-width: 768px) 85vw, 700px" type="image/avif" fetchpriority="high">
@@ -49,7 +49,7 @@
   <!-- =====================================================================
        1. TELA DE INTRODUÇÃO ("CONVITE REAL DA PRINCESINHA ISADORA")
        ===================================================================== -->
-  <div id="introGate" class="intro-gate-overlay">
+  <div id="introGate" class="intro-gate-overlay hidden" style="display: none;">
     <div class="intro-royal-card" id="introRoyalCard" title="Toque para abrir o convite real!">
       
       <!-- Topo: Trio de Passarinhos Encantados -->
@@ -178,7 +178,7 @@
 
       <!-- Frase Mágica de Abertura -->
       <p class="hero-magical-phrase">
-        Vim ao mundo para encher a vida de vocês de amor e alegria! Venham comemorar comigo o meu primeiro aninho! 🌸
+        Vim ao mundo para encher a vida de vocês de amor e alegria! Venham comemorar comigo o meu primeiro aninho!
       </p>
 
       <!-- Fita Mágica de Data & Contagem Regressiva -->

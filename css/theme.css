@@ -1,96 +1,100 @@
 /**
  * ============================================================================
- * CAMADA DE TEMA — "Papel de conto ao amanhecer"
+ * CAMADA DE TEMA — "Conto de Fadas Fofo e Suave da Isadora"
  * ----------------------------------------------------------------------------
- * Carregada por ultimo em todas as paginas. O mundo visual continua o mesmo
- * conto de fadas, mas executado com calma: papel marfim, muito ar, ouro apenas
- * como fio, e um unico vermelho reservado para acao.
+ * Carregada por ultimo em todas as paginas. Mantem o mundo da Branca de Neve,
+ * mas em versao infantil delicada: tons pastel, luz suave, vermelho maca doce,
+ * azul ceu, amarelo manteiga e verde folha bem leves.
  *
  * Regra ao editar: cor nova entra como token aqui, nunca solta no HTML.
  * ============================================================================
  */
 
 :root {
-  /* Papel ------------------------------------------------------------------ */
-  --paper: #fffaf2;
-  --paper-deep: #fdf0dd;
+  /* Papel / base clara e aconchegante -------------------------------------- */
+  --paper: #fffaf7;
+  --paper-deep: #fff3ea;
   --surface: #ffffff;
-  --surface-soft: #fffaf1;
+  --surface-soft: #fff9f5;
 
-  /* Tinta (marrom quente: combina com o papel melhor que cinza azulado) ----- */
-  --ink: #3a2a1e;
-  --ink-soft: #6c5544;
-  --ink-faint: #80664f;   /* 5.1:1 no papel: serve de placeholder legivel */
+  /* Tinta quente (legivel, suave) ------------------------------------------ */
+  --ink: #4a372d;
+  --ink-soft: #746055;
+  --ink-faint: #8f7b70;   /* legivel no papel claro */
 
-  /* Acao ------------------------------------------------------------------- */
-  --berry: #d2283f;
-  --berry-deep: #a81b2e;
-  --berry-wash: #fdeef0;
+  /* Acao / maca doce ------------------------------------------------------- */
+  --berry: #e86a76;
+  --berry-deep: #d95c69;
+  --berry-wash: #fff3f4;
 
-  /* Apoio ------------------------------------------------------------------ */
-  --sky: #3a6ab0;
-  --leaf: #4f8450;
-  --gold-line: #ecd6ae;
-  --gold-ink: #a97f33;
+  /* Apoio Branca de Neve em pastel ------------------------------------------ */
+  --sky: #6a9adf;
+  --sky-soft: #f3f8ff;
+  --leaf: #7ab889;
+  --sun: #f3cf7a;
+  --sun-soft: #fff8df;
+  --gold-line: #ecdba9;
+  --gold-ink: #b98a4a;
+  --pink-soft: #fff5f7;
 
   /* Forma ------------------------------------------------------------------ */
-  --r-card: 28px;
-  --r-row: 18px;
+  --r-card: 30px;
+  --r-row: 20px;
   --r-pill: 999px;
 
-  --shadow-card: 0 18px 40px -22px rgba(88, 56, 26, 0.45), 0 2px 6px -2px rgba(88, 56, 26, 0.10);
-  --shadow-raise: 0 10px 22px -12px rgba(88, 56, 26, 0.45);
-  --shadow-press: 0 4px 10px -6px rgba(88, 56, 26, 0.5);
+  --shadow-card: 0 16px 36px -24px rgba(180, 120, 110, 0.28), 0 4px 12px -8px rgba(220, 185, 120, 0.25);
+  --shadow-raise: 0 10px 22px -14px rgba(210, 120, 130, 0.28), 0 4px 10px -8px rgba(220, 185, 120, 0.28);
+  --shadow-press: 0 4px 10px -6px rgba(120, 80, 70, 0.28);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ===========================================================================
- * 1. Papel: o fundo deixa de competir com o conteudo
+ * 1. Papel: fundo de conto de fadas claro, suave e aconchegante
  * =========================================================================== */
 
 body {
   background-color: var(--paper);
-  /* Mesmas macazinhas do mundo original, agora discretas o bastante para
-     funcionarem como textura de papel e nao como estampa. */
+  /* Macas, folhas, estrelas e florezinhas em pastel bem delicado. */
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M30 28 L31.1 31.2 L34.4 31.9 L31.8 34.1 L32.5 37.4 L30 35.5 L27.5 37.4 L28.2 34.1 L25.6 31.9 L28.9 31.2 Z' fill='%23b08a42' fill-opacity='0.09'/%3E%3Cpath d='M110 96 L110.9 98.6 L113.6 99.2 L111.5 101 L112 103.7 L110 102.2 L108 103.7 L108.5 101 L106.4 99.2 L109.1 98.6 Z' fill='%23b08a42' fill-opacity='0.07'/%3E%3Cg transform='translate(100,30)'%3E%3Ccircle cx='7' cy='7' r='2.4' fill='%23b08a42' fill-opacity='0.08'/%3E%3Ccircle cx='7' cy='3.4' r='1.8' fill='%23b08a42' fill-opacity='0.055'/%3E%3Ccircle cx='10.6' cy='7' r='1.8' fill='%23b08a42' fill-opacity='0.055'/%3E%3Ccircle cx='7' cy='10.6' r='1.8' fill='%23b08a42' fill-opacity='0.055'/%3E%3Ccircle cx='3.4' cy='7' r='1.8' fill='%23b08a42' fill-opacity='0.055'/%3E%3C/g%3E%3Cg transform='translate(24,100)'%3E%3Ccircle cx='6' cy='6' r='2' fill='%23b08a42' fill-opacity='0.06'/%3E%3Ccircle cx='6' cy='3' r='1.5' fill='%23b08a42' fill-opacity='0.045'/%3E%3Ccircle cx='9' cy='6' r='1.5' fill='%23b08a42' fill-opacity='0.045'/%3E%3Ccircle cx='6' cy='9' r='1.5' fill='%23b08a42' fill-opacity='0.045'/%3E%3Ccircle cx='3' cy='6' r='1.5' fill='%23b08a42' fill-opacity='0.045'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(180deg, #fffcf7 0%, #fffaf2 45%, #fdf1e1 100%);
-  background-size: 150px 150px, 100% 100%;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg transform='translate(20,24)'%3E%3Cpath d='M10 6 C15 1 20 3 18 9 C14 9 10 8 10 6 Z' fill='%2397c9a3' fill-opacity='0.55'/%3E%3Cpath d='M9 7 C10 4 12 2 14 1' stroke='%23a88a6a' stroke-width='1.6' stroke-linecap='round' stroke-opacity='0.35'/%3E%3Cpath d='M9 7 C4.5 7 1 10.8 1 16 C1 22.5 4.8 26 9 26 C13.2 26 17 22.5 17 16 C17 10.8 13.5 7 9 7 Z' fill='%23f2a6ae' fill-opacity='0.28'/%3E%3Ccircle cx='5.2' cy='12.5' r='1.4' fill='%23ffffff' fill-opacity='0.8'/%3E%3C/g%3E%3Cg transform='translate(116,98) rotate(12)'%3E%3Cpath d='M9 6 C13.5 1.5 18 3 16.5 8.2 C12.8 8.2 9.2 7.5 9 6 Z' fill='%2397c9a3' fill-opacity='0.45'/%3E%3Cpath d='M8 6.5 C8.8 4 10.5 2.2 12.5 1.2' stroke='%23a88a6a' stroke-width='1.4' stroke-linecap='round' stroke-opacity='0.3'/%3E%3Cpath d='M8 6.5 C4.2 6.5 1 10 1 14.8 C1 20.5 4.4 23.5 8 23.5 C11.6 23.5 15 20.5 15 14.8 C15 10 11.8 6.5 8 6.5 Z' fill='%23f5b6be' fill-opacity='0.24'/%3E%3Ccircle cx='4.6' cy='11.5' r='1.1' fill='%23ffffff' fill-opacity='0.78'/%3E%3C/g%3E%3Cpath d='M78 30 L79.3 33.6 L83.1 34.3 L80.1 36.9 L80.9 40.7 L78 38.5 L75.1 40.7 L75.9 36.9 L72.9 34.3 L76.7 33.6 Z' fill='%23f3d48a' fill-opacity='0.42'/%3E%3Cpath d='M36 126 L37 128.9 L40 129.5 L37.6 131.5 L38.2 134.5 L36 132.8 L33.8 134.5 L34.4 131.5 L32 129.5 L35 128.9 Z' fill='%23f3d48a' fill-opacity='0.32'/%3E%3Cg transform='translate(128,38)'%3E%3Ccircle cx='7' cy='7' r='2.4' fill='%23f7dea0' fill-opacity='0.55'/%3E%3Ccircle cx='7' cy='3.4' r='1.8' fill='%23fff9fb' fill-opacity='0.82'/%3E%3Ccircle cx='10.6' cy='7' r='1.8' fill='%23fff9fb' fill-opacity='0.82'/%3E%3Ccircle cx='7' cy='10.6' r='1.8' fill='%23fff9fb' fill-opacity='0.82'/%3E%3Ccircle cx='3.4' cy='7' r='1.8' fill='%23fff9fb' fill-opacity='0.82'/%3E%3C/g%3E%3Cg transform='translate(48,84) scale(0.85)'%3E%3Ccircle cx='7' cy='7' r='2.2' fill='%23f7dea0' fill-opacity='0.5'/%3E%3Ccircle cx='7' cy='3.5' r='1.7' fill='%23fff7fa' fill-opacity='0.82'/%3E%3Ccircle cx='10.5' cy='7' r='1.7' fill='%23fff7fa' fill-opacity='0.82'/%3E%3Ccircle cx='7' cy='10.5' r='1.7' fill='%23fff7fa' fill-opacity='0.82'/%3E%3Ccircle cx='3.5' cy='7' r='1.7' fill='%23fff7fa' fill-opacity='0.82'/%3E%3C/g%3E%3Ccircle cx='142' cy='138' r='2' fill='%23b9d9f7' fill-opacity='0.35'/%3E%3Ccircle cx='22' cy='152' r='1.6' fill='%23b9d9f7' fill-opacity='0.28'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse 90% 55% at 50% -5%, #fff6cf 0%, rgba(255, 246, 207, 0.55) 35%, rgba(255, 246, 207, 0) 72%),
+    linear-gradient(180deg, #f7fbff 0%, #fffdf9 30%, #fff8ef 65%, #fff3e8 100%);
+  background-size: 170px 170px, 100% 100%, 100% 100%;
   color: var(--ink);
   /* A pagina nunca deve rolar de lado num celular. */
   overflow-x: hidden;
 }
 
-/* Os raios de sol ficavam fortes demais sobre o papel claro. */
+/* Raios de sol: quentinhos e suaves. */
 .sunbeams-bg {
-  opacity: 0.35;
+  opacity: 0.45;
+  background: radial-gradient(ellipse at top, rgba(255, 232, 160, 0.45), rgba(255, 255, 255, 0.22) 45%, transparent 72%);
 }
 
 /* ===========================================================================
  * 2. Superficies do navegador: selecao, cursor, foco e barra de rolagem
- *    Sao as partes que nao desenhamos e que denunciam uma pagina montada.
  * =========================================================================== */
 
 ::selection {
-  background: #f7d9b0;
-  color: var(--ink);
+  background: #fde8b2;
+  color: #5a3a2a;
 }
 
 body {
   caret-color: var(--berry);
-  accent-color: var(--berry);
+  accent-color: #e88995;
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--berry);
+  outline: 3px solid #b9d7fb;
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #e3cdab transparent;
+  scrollbar-color: #ecd9a8 transparent;
 }
 
 ::-webkit-scrollbar {
@@ -103,62 +107,67 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #e8d4b4;
+  background: #ecdba9;
   border: 3px solid transparent;
   background-clip: content-box;
   border-radius: var(--r-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d8bd93;
+  background: #e2c98a;
   background-clip: content-box;
 }
 
 /* ===========================================================================
- * 3. Barra de navegacao: de azul-marinho opaco para papel translucido
+ * 3. Barra de navegacao: clara, delicada e acolhedora
  * =========================================================================== */
 
 .top-nav-bar {
-  background: rgba(255, 250, 242, 0.88);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  border-bottom: 1px solid var(--gold-line);
-  box-shadow: 0 6px 20px -16px rgba(88, 56, 26, 0.7);
+  background: rgba(255, 251, 248, 0.92);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border-bottom: 1.5px solid #efdcae;
+  box-shadow: 0 8px 24px -18px rgba(210, 140, 130, 0.28), 0 4px 10px -8px rgba(230, 200, 140, 0.25);
 }
 
 .brand-crest,
 .brand-crest-text {
-  color: var(--ink);
+  color: #d06a78;
+  font-family: 'Waltograph', 'Great Vibes', cursive;
+  font-weight: 400;
+  font-size: clamp(19px, 4.8vw, 24px);
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.brand-crest span[aria-hidden="true"] {
   font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-shadow: none;
+  font-size: 20px;
+  line-height: 1;
 }
 
 .floating-action-btn {
-  background: var(--surface);
-  border: 1px solid var(--gold-line);
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: 0 2px 6px -3px rgba(88, 56, 26, 0.4);
+  background: #ffffff;
+  border: 1.5px solid #ecdcae;
+  color: #6a5448;
+  font-weight: 700;
+  box-shadow: 0 4px 10px -6px rgba(220, 185, 130, 0.4);
   text-shadow: none;
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
 }
 
-/* O estilo antigo pintava o fundo de vermelho no hover e deixava a letra
-   escura: 3:1. Ou troca o par inteiro, ou nenhum dos dois. */
 .floating-action-btn:hover {
-  background: var(--berry);
-  border-color: var(--berry);
-  color: #ffffff;
+  background: #fff8e8;
+  border-color: #f0d59a;
+  color: #b85f6d;
   transform: translateY(-1px);
-  box-shadow: var(--shadow-raise);
+  box-shadow: 0 8px 18px -12px rgba(220, 185, 130, 0.5);
 }
 
 .btn-skip-video:hover {
-  background: var(--berry);
-  border-color: #ffffff;
-  color: #ffffff;
+  background: linear-gradient(180deg, #f5faec 0%, #e2eecc 58%, #d4e3b8 100%);
+  border-color: #ead084;
+  color: #2f381f;
 }
 
 .floating-action-btn:active {
@@ -184,7 +193,7 @@ body {
     height: 44px;
     justify-content: center;
     padding: 0;
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .floating-action-btn {
@@ -194,7 +203,7 @@ body {
 }
 
 /* ===========================================================================
- * 4. Folha de papel: o contentor padrao das paginas internas
+ * 4. Folha de papel: cartoes fofos, leves e convidativos
  * =========================================================================== */
 
 .page-shell {
@@ -206,11 +215,32 @@ body {
 
 .paper-card,
 .subpage-card {
-  background: var(--surface);
-  border: 1px solid var(--gold-line);
+  background: linear-gradient(180deg, #ffffff 0%, #fffdfb 100%);
+  border: 1.5px solid #eddcae;
   border-radius: var(--r-card);
   box-shadow: var(--shadow-card);
   padding: 32px 22px 28px;
+  position: relative;
+}
+
+/* Detalhe lúdico sutil no topo do cartão. */
+.paper-card::before,
+.subpage-card::before {
+  content: '✦  🍎  ✦';
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: #efcfa0;
+  pointer-events: none;
+}
+
+/* Evita ornamento duplicado com o ::after herdado do style.css. */
+.subpage-card::after {
+  content: none;
 }
 
 /* Um unico momento de entrada, do visivel para o visivel. */
@@ -227,53 +257,56 @@ body {
   text-align: center;
   /* Mais ar depois do cabecalho do que dentro dele. */
   margin-bottom: 30px;
+  padding-top: 10px;
 }
 
 .paper-ornament {
   display: block;
-  font-size: 34px;
+  font-size: 38px;
   line-height: 1;
   margin-bottom: 10px;
+  filter: drop-shadow(0 4px 8px rgba(232, 140, 150, 0.18));
 }
 
 .paper-title,
 .subpage-title {
-  font-family: 'Cinzel Decorative', 'Cinzel', serif;
-  font-weight: 700;
-  font-size: clamp(27px, 7.4vw, 36px);
-  line-height: 1.12;
-  letter-spacing: -0.012em;
-  color: var(--berry-deep);
+  font-family: 'Waltograph', 'Great Vibes', cursive;
+  font-weight: 400;
+  font-size: clamp(36px, 9vw, 52px);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: #de7482;
   text-wrap: balance;
-  text-shadow: none;
+  text-shadow: 1px 2px 0 rgba(255, 235, 190, 0.7), 0 4px 12px rgba(232, 140, 150, 0.10);
   margin: 0;
 }
 
 .paper-lead {
-  margin: 12px auto 0;
+  margin: 14px auto 0;
   max-width: 34rem;
   font-size: 15px;
-  line-height: 1.62;
+  line-height: 1.75;
   color: var(--ink-soft);
   text-wrap: pretty;
 }
 
 .paper-lead strong {
-  color: var(--ink);
-  font-weight: 600;
+  color: #c96a76;
+  font-weight: 700;
 }
 
 .paper-note {
   margin-top: 22px;
-  padding: 14px 16px;
-  background: var(--surface-soft);
-  border: 1px solid var(--gold-line);
-  border-radius: var(--r-row);
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--ink-soft);
+  padding: 16px 18px;
+  background: linear-gradient(180deg, #fffbf0 0%, #fff7e6 100%);
+  border: 1.5px solid #efdcae;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #75614f;
   text-align: center;
   text-wrap: pretty;
+  box-shadow: 0 4px 10px -8px rgba(230, 200, 140, 0.35);
 }
 
 .paper-cta {
@@ -282,7 +315,7 @@ body {
 }
 
 /* ===========================================================================
- * 5. Lista de tamanhos: linhas, nao caixas dentro de caixas
+ * 5. Lista de tamanhos: linhas fofas, suaves e faceis de ler
  * =========================================================================== */
 
 .size-list {
@@ -290,42 +323,48 @@ body {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .size-row {
   display: grid;
-  grid-template-columns: 46px 1fr auto;
+  grid-template-columns: 50px 1fr auto;
   align-items: center;
   gap: 14px;
-  padding: 13px 16px 13px 13px;
-  background: var(--surface-soft);
-  border: 1px solid var(--gold-line);
-  border-radius: var(--r-row);
+  padding: 14px 16px 14px 13px;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf6 100%);
+  border: 1.5px solid #efdcae;
+  border-radius: 20px;
+  box-shadow: 0 6px 14px -10px rgba(220, 185, 130, 0.35);
 }
 
+.size-row:nth-child(1) .size-row-icon { background: #fff4f5; border-color: #f3d7db; }
+.size-row:nth-child(2) .size-row-icon { background: #f4f8ff; border-color: #dbe8f8; }
+.size-row:nth-child(3) .size-row-icon { background: #f4faf5; border-color: #dceee0; }
+
 .size-row-icon {
-  width: 46px;
-  height: 46px;
+  width: 50px;
+  height: 50px;
   display: grid;
   place-items: center;
-  font-size: 23px;
+  font-size: 24px;
   line-height: 1;
-  background: var(--surface);
-  border: 1px solid var(--gold-line);
+  background: #fff8eb;
+  border: 1.5px solid #eddcae;
   border-radius: 50%;
+  box-shadow: 0 3px 8px -5px rgba(220, 185, 130, 0.35);
 }
 
 .size-row-label {
-  font-size: 14.5px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--ink);
 }
 
 .size-row-value {
   font-size: 14px;
-  font-weight: 700;
-  color: var(--berry-deep);
+  font-weight: 800;
+  color: #d46d7a;
   text-align: right;
   line-height: 1.3;
 }
@@ -337,17 +376,17 @@ body {
 .btn-primary,
 .btn-submit-action,
 .btn-route {
-  background: var(--berry);
-  background-image: none;
+  background: linear-gradient(180deg, #f09aa5 0%, #e88390 55%, #de7583 100%);
+  background-image: linear-gradient(180deg, #f09aa5 0%, #e88390 55%, #de7583 100%);
   color: #fff;
-  border: none;
+  border: 2px solid #f5dfae;
   border-radius: var(--r-pill);
   font-family: 'Poppins', sans-serif;
   font-size: 15.5px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.01em;
   text-transform: none;
-  text-shadow: none;
+  text-shadow: 0 1px 2px rgba(120, 50, 60, 0.18);
   min-height: 52px;
   padding: 14px 24px;
   display: inline-flex;
@@ -355,16 +394,17 @@ body {
   justify-content: center;
   gap: 9px;
   cursor: pointer;
-  box-shadow: 0 10px 22px -14px rgba(168, 27, 46, 0.95), 0 2px 5px -2px rgba(88, 56, 26, 0.3);
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
+  box-shadow: 0 10px 22px -14px rgba(232, 131, 144, 0.6), 0 4px 10px -4px rgba(230, 200, 140, 0.35);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), filter 0.25s var(--ease-out);
 }
 
 .btn-primary:hover,
 .btn-submit-action:hover,
 .btn-route:hover {
-  background: var(--berry-deep);
+  background: linear-gradient(180deg, #f3a7b1 0%, #ec8f9b 55%, #e3818f 100%);
   transform: translateY(-2px);
-  box-shadow: 0 16px 30px -16px rgba(168, 27, 46, 0.95), 0 3px 8px -3px rgba(88, 56, 26, 0.35);
+  box-shadow: 0 14px 28px -16px rgba(232, 131, 144, 0.6), 0 6px 14px -6px rgba(230, 200, 140, 0.4);
+  filter: saturate(1.02);
 }
 
 .btn-primary:active,
@@ -381,33 +421,33 @@ a.btn-route {
   text-decoration: none;
 }
 
-/* Secundario: mesma forma, peso menor. */
 .btn-secondary {
-  background: var(--surface);
-  color: var(--sky);
-  border: 1px solid #c8d8ee;
-  box-shadow: 0 4px 12px -8px rgba(58, 106, 176, 0.8);
+  background: linear-gradient(180deg, #a9c9f5 0%, #8eb6ea 100%);
+  color: #ffffff;
+  border: 2px solid #dbeafc;
+  box-shadow: 0 10px 22px -14px rgba(110, 150, 210, 0.55);
+  text-shadow: 0 1px 2px rgba(40, 70, 120, 0.15);
 }
 
 .btn-secondary:hover {
-  background: #f4f8fd;
-  color: #2d568f;
-  border-color: #a9c4e4;
-  box-shadow: 0 10px 20px -14px rgba(58, 106, 176, 0.9);
+  background: linear-gradient(180deg, #b7d3f8 0%, #9bc0f0 100%);
+  color: #ffffff;
+  border-color: #edf5ff;
+  box-shadow: 0 14px 26px -14px rgba(110, 150, 210, 0.6);
 }
 
 /* Discreto: para sair sem disputar atencao com a acao principal. */
 .btn-quiet {
-  background: transparent;
+  background: #fffaf5;
   color: var(--ink-soft);
-  border: 1px solid var(--gold-line);
+  border: 1.5px solid #eadbad;
   box-shadow: none;
 }
 
 .btn-quiet:hover {
-  background: var(--surface-soft);
+  background: #fff6e6;
   color: var(--ink);
-  border-color: #dfc69c;
+  border-color: #efd79a;
   box-shadow: none;
 }
 
@@ -418,46 +458,124 @@ a.btn-route {
 
 .btn-primary:disabled,
 .btn-submit-action:disabled {
-  background: #d9c6b3;
+  background: #e8dcd6;
   color: #fffaf2;
+  border-color: #ece2dc;
   box-shadow: none;
   transform: none;
   cursor: not-allowed;
 }
 
 /* ===========================================================================
- * 6b. Heroi: os botoes vivem sobre a ilustracao, entao mantêm a geometria
- *     propria (tres em linha) e so trocam o excesso de ouro por massa solida.
+ * 6b. Heroi: botoes e fita harmonizados com a clareira dourada
  * =========================================================================== */
 
-.hero-royal-btn {
-  background: var(--berry);
-  background-image: none;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 10px 24px -14px rgba(60, 10, 18, 0.95), 0 2px 5px -2px rgba(60, 10, 18, 0.45);
+.hero-date-ribbon {
+  background: linear-gradient(180deg, rgba(255, 252, 240, 0.92) 0%, rgba(246, 240, 212, 0.88) 100%);
+  border: 1.5px solid #d9be7a;
+  box-shadow: 0 8px 20px -10px rgba(84, 72, 38, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.hero-event-datetime {
+  color: #4a372d;
   text-shadow: none;
-  font-weight: 600;
+}
+
+.hero-countdown-ticker {
+  color: #5b5138;
+}
+
+.ticker-gold {
+  color: #9a6b19;
+  text-shadow: none;
+}
+
+.hero-royal-btn {
+  background: linear-gradient(180deg, #eef5e1 0%, #d9e7bf 58%, #c9dba9 100%);
+  background-image: linear-gradient(180deg, #eef5e1 0%, #d9e7bf 58%, #c9dba9 100%);
+  color: #3c4628;
+  border: 2px solid #d8be74;
+  box-shadow: 0 10px 22px -14px rgba(62, 74, 38, 0.45), 0 4px 10px -6px rgba(216, 190, 116, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  text-shadow: 0 1px 0 rgba(255, 255, 244, 0.7);
+  font-weight: 700;
   letter-spacing: 0.01em;
 }
 
 .hero-royal-btn:hover {
-  background: var(--berry-deep);
+  background: linear-gradient(180deg, #f5faec 0%, #e2eecc 58%, #d4e3b8 100%);
+  color: #2f381f;
   filter: none;
-  border-color: #ffffff;
-  box-shadow: 0 16px 30px -16px rgba(60, 10, 18, 0.95);
+  border-color: #ead084;
+  box-shadow: 0 14px 26px -16px rgba(62, 74, 38, 0.5), 0 6px 14px -8px rgba(216, 190, 116, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* A marca ficava dourada sobre folhagem clara: pouco contraste.
-   Um veu escuro atras devolve a leitura sem tapar a arte. */
+/* Tela do vídeo de abertura: mesmo fundo e botões da guia principal */
+.intro-video-theater {
+  background-color: #dfead3;
+  background-image:
+    linear-gradient(180deg, rgba(255, 251, 232, 0.5) 0%, rgba(235, 241, 214, 0.44) 52%, rgba(86, 112, 66, 0.46) 100%),
+    url('../assets/isadora/clareira_encantada_com_macas.webp');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.video-frame-royal {
+  background: #1c2315;
+  border: 3px solid #d9be7a;
+  box-shadow: 0 20px 50px -18px rgba(56, 70, 38, 0.55), 0 0 28px rgba(217, 190, 122, 0.35);
+}
+
+.video-frame-royal video {
+  background: #1c2315;
+}
+
+.video-timer-tag {
+  background: linear-gradient(180deg, rgba(255, 252, 240, 0.92) 0%, rgba(246, 240, 212, 0.88) 100%);
+  border: 1.5px solid #d9be7a;
+  color: #4a372d;
+  font-weight: 600;
+  box-shadow: 0 8px 18px -10px rgba(72, 88, 52, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.btn-skip-video {
+  background: linear-gradient(180deg, #eef5e1 0%, #d9e7bf 58%, #c9dba9 100%);
+  border: 2px solid #d8be74;
+  color: #3c4628;
+  text-shadow: 0 1px 0 rgba(255, 255, 244, 0.7);
+  box-shadow: 0 10px 22px -14px rgba(62, 74, 38, 0.45), 0 4px 10px -6px rgba(216, 190, 116, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.btn-skip-video:hover {
+  background: linear-gradient(180deg, #f5faec 0%, #e2eecc 58%, #d4e3b8 100%);
+  border-color: #ead084;
+  color: #2f381f;
+  filter: none;
+  box-shadow: 0 14px 26px -16px rgba(62, 74, 38, 0.5), 0 6px 14px -8px rgba(216, 190, 116, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* A marca do hero ganha cara de Disney (Waltograph) com suavidade. */
 .hero-royal-crest-badge {
-  color: #fff8ea;
-  text-shadow: 0 1px 10px rgba(45, 20, 8, 0.9), 0 1px 2px rgba(45, 20, 8, 0.95);
+  color: #fff8e6;
+  font-family: 'Waltograph', 'Great Vibes', cursive;
+  font-size: clamp(20px, 5vw, 28px);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(55, 35, 20, 0.75), 0 1px 2px rgba(55, 35, 20, 0.85);
+}
+
+.hero-royal-crest-badge span[aria-hidden="true"] {
+  font-size: 1.1em;
 }
 
 /* A frase cai sobre folhagem clara: sem um veu atras, o branco some. */
 .hero-magical-phrase {
-  color: #fffaf0;
-  text-shadow: 0 2px 14px rgba(45, 20, 8, 0.92), 0 1px 3px rgba(45, 20, 8, 0.95);
+  color: #fffaf3;
+  text-shadow: 0 2px 14px rgba(55, 35, 20, 0.78), 0 1px 3px rgba(55, 35, 20, 0.85);
+  background: rgba(70, 100, 65, 0.16);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border-radius: 16px;
+  padding: 10px 12px;
 }
 
 /* ===========================================================================
@@ -465,8 +583,8 @@ a.btn-route {
  * =========================================================================== */
 
 .form-label {
-  color: var(--ink-soft);
-  font-weight: 600;
+  color: #7a5a4d;
+  font-weight: 700;
   letter-spacing: 0.01em;
   text-transform: none;
 }
@@ -474,75 +592,78 @@ a.btn-route {
 .form-input,
 .form-textarea,
 .form-select {
-  background: var(--surface-soft);
-  border: 1px solid var(--gold-line);
-  border-radius: 14px;
+  background: #fffdfb;
+  border: 1.5px solid #eadbad;
+  border-radius: 16px;
   color: var(--ink);
   font-family: 'Poppins', sans-serif;
-  box-shadow: none;
-  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+  box-shadow: 0 2px 6px -4px rgba(220, 185, 130, 0.2);
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
 
 .form-input::placeholder,
 .form-textarea::placeholder {
-  color: var(--ink-faint);
+  color: #b9a79c;
 }
 
 .form-input:focus,
 .form-textarea:focus,
 .form-select:focus {
-  background: var(--surface);
-  border-color: var(--berry);
+  background: #ffffff;
+  border-color: #f0b7c1;
   outline: none;
-  box-shadow: 0 0 0 3px var(--berry-wash);
+  box-shadow: 0 0 0 4px #fff4f6, 0 4px 10px -6px rgba(232, 140, 150, 0.18);
 }
 
-/* Escolha de presenca: a selecionada ganha peso, nao um bloco vermelho. */
+/* Escolha de presenca: alegre e delicada. */
 .radio-card {
-  background: var(--surface-soft);
-  border: 1px solid var(--gold-line);
-  border-radius: 16px;
+  background: #fffdfb;
+  border: 1.5px solid #eadbad;
+  border-radius: 18px;
   color: var(--ink-soft);
-  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+  box-shadow: 0 3px 8px -6px rgba(220, 185, 130, 0.28);
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), color 0.2s var(--ease-out);
 }
 
 .radio-card:hover {
-  border-color: #dfc69c;
-  background: var(--surface);
+  border-color: #f0d59a;
+  background: #fffaf0;
+  transform: translateY(-1px);
 }
 
 .radio-card.active {
-  background: var(--berry-wash);
-  border-color: var(--berry);
-  color: var(--berry-deep);
-  box-shadow: none;
+  background: linear-gradient(180deg, #fff5f6 0%, #fff0f2 100%);
+  border-color: #efb3be;
+  color: #c86a77;
+  box-shadow: 0 8px 18px -12px rgba(232, 140, 150, 0.3);
 }
 
 .radio-card.active .radio-card-title {
-  font-weight: 700;
+  font-weight: 800;
 }
 
 /* Contadores: fundo neutro, numero em destaque. */
 .counter-compact-row {
-  background: var(--surface-soft);
-  border: 1px solid var(--gold-line);
-  border-radius: 16px;
+  background: #fffaf2;
+  border: 1.5px solid #eadbad;
+  border-radius: 18px;
 }
 
 .counter-btn-mini {
-  background: var(--surface);
+  background: #ffffff;
   background-image: none;
-  border: 1px solid var(--gold-line);
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: none;
-  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+  border: 1.5px solid #ecdba9;
+  color: #d06f7c;
+  font-weight: 800;
+  box-shadow: 0 2px 6px -4px rgba(220, 185, 130, 0.35);
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
 .counter-btn-mini:hover {
-  background: var(--berry-wash);
-  border-color: var(--berry);
-  color: var(--berry-deep);
+  background: #fff4f6;
+  border-color: #f0bec7;
+  color: #c96573;
+  transform: scale(1.03);
 }
 
 /* ===========================================================================
@@ -550,15 +671,15 @@ a.btn-route {
  * =========================================================================== */
 
 .location-details-box {
-  background: var(--surface-soft);
-  border: 1px solid var(--gold-line);
+  background: linear-gradient(180deg, #fffdfa 0%, #fff8f1 100%);
+  border: 1.5px solid #ecdcae;
   border-radius: var(--r-card);
-  box-shadow: none;
+  box-shadow: 0 8px 18px -14px rgba(220, 185, 130, 0.28);
   padding: 6px 16px;
 }
 
 .location-item {
-  border-bottom: 1px solid var(--gold-line);
+  border-bottom: 1px dashed #efe2c2;
   padding: 16px 0;
   gap: 14px;
 }
@@ -568,32 +689,32 @@ a.btn-route {
 }
 
 .location-item-icon {
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
   display: grid;
   place-items: center;
-  font-size: 20px;
-  background: var(--surface);
-  border: 1px solid var(--gold-line);
+  font-size: 21px;
+  background: #fff8e8;
+  border: 1.5px solid #ecdcae;
   border-radius: 50%;
-  box-shadow: none;
+  box-shadow: 0 3px 8px -5px rgba(220, 185, 130, 0.3);
 }
 
 .location-item-content h3 {
   font-family: 'Poppins', sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 800;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--ink);
+  color: #8a5a52;
   margin-bottom: 3px;
   text-shadow: none;
 }
 
 .location-item-content p {
   font-size: 13.5px;
-  line-height: 1.55;
+  line-height: 1.65;
   color: var(--ink-soft);
 }
 
@@ -601,7 +722,7 @@ a.btn-route {
   color: var(--ink);
 }
 
-/* Rotas: tres atalhos de igual peso, em linha e sem disco vermelho. */
+/* Rotas: tres atalhos claros e amigaveis. */
 .routes-buttons-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -612,54 +733,59 @@ a.btn-route {
 .btn-route {
   flex-direction: column;
   gap: 6px;
-  min-height: 86px;
+  min-height: 90px;
   padding: 14px 8px;
-  border-radius: 20px;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--gold-line);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf5 100%);
+  color: #6a564a;
+  border: 1.5px solid #ecdcae;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   text-align: center;
-  box-shadow: 0 6px 16px -12px rgba(88, 56, 26, 0.8);
+  box-shadow: 0 8px 18px -14px rgba(220, 185, 130, 0.35);
 }
 
 .btn-route:hover {
-  background: var(--berry-wash);
-  border-color: var(--berry);
-  color: var(--berry-deep);
-  box-shadow: var(--shadow-raise);
+  background: linear-gradient(180deg, #fff6f7 0%, #fff1f3 100%);
+  border-color: #f0c2ca;
+  color: #c96a77;
+  box-shadow: 0 10px 20px -14px rgba(232, 140, 150, 0.25);
+}
+
+.btn-route span[aria-hidden="true"] {
+  font-size: 22px;
+  line-height: 1;
 }
 
 .map-frame-wrapper {
-  border: 1px solid var(--gold-line);
+  border: 1.5px solid #ecdcae;
   border-radius: var(--r-card);
-  box-shadow: none;
+  box-shadow: 0 10px 24px -18px rgba(220, 185, 130, 0.3);
   overflow: hidden;
   margin-bottom: 18px;
 }
 
 .reminder-box {
-  background: var(--surface-soft);
-  border: 1px solid var(--gold-line);
-  border-radius: var(--r-card);
+  background: linear-gradient(180deg, #f8fbff 0%, #f2f7ff 100%);
+  border: 1.5px solid #dbe8f8;
+  border-radius: 22px;
   padding: 20px 18px;
   text-align: center;
 }
 
 .reminder-title {
   font-family: 'Poppins', sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  color: #6a90c2;
   margin-bottom: 6px;
 }
 
 .reminder-text {
   font-size: 13px;
-  line-height: 1.55;
-  color: var(--ink-soft);
+  line-height: 1.65;
+  color: #6f8298;
   margin-bottom: 14px;
 }
 
@@ -671,14 +797,14 @@ a.btn-route {
 }
 
 .btn-magic-tool {
-  background: var(--surface);
+  background: #ffffff;
   background-image: none;
-  border: 1px solid var(--gold-line);
+  border: 1.5px solid #dbe8f8;
   border-radius: var(--r-pill);
-  color: var(--ink);
+  color: #6a8fbe;
   font-family: 'Poppins', sans-serif;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   min-height: 44px;
   padding: 10px 18px;
   display: inline-flex;
@@ -686,14 +812,15 @@ a.btn-route {
   gap: 8px;
   cursor: pointer;
   text-shadow: none;
-  box-shadow: none;
-  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+  box-shadow: 0 4px 10px -8px rgba(120, 160, 210, 0.35);
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
 .btn-magic-tool:hover {
-  background: var(--berry-wash);
-  border-color: var(--berry);
-  color: var(--berry-deep);
+  background: #fff8eb;
+  border-color: #efd9a8;
+  color: #a07a4a;
+  transform: translateY(-1px);
 }
 
 /* ===========================================================================
@@ -702,59 +829,59 @@ a.btn-route {
  * =========================================================================== */
 
 .admin-nav-tabs {
-  border-bottom: 1px solid var(--gold-line);
+  border-bottom: 1px solid #eadfbf;
   gap: 6px;
   padding-bottom: 10px;
 }
 
 .admin-tab-btn {
-  /* Era #e2e8f0, sobra de tema escuro: sumia no painel claro. */
-  background: transparent;
-  border: 1px solid transparent;
+  /* Mantem contraste e legibilidade no painel claro. */
+  background: #fffaf4;
+  border: 1.5px solid transparent;
   color: var(--ink-soft);
   font-family: 'Poppins', sans-serif;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   min-height: 42px;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 .admin-tab-btn:hover {
-  background: var(--surface-soft);
-  border-color: var(--gold-line);
+  background: #fff6e6;
+  border-color: #ecdcae;
   color: var(--ink);
 }
 
 .admin-tab-btn.active {
-  background: var(--berry-wash);
-  border-color: var(--berry);
-  color: var(--berry-deep);
+  background: #fff4f5;
+  border-color: #f0c2ca;
+  color: #c96a77;
   box-shadow: none;
 }
 
 .stat-card {
-  background: var(--surface-soft);
-  border: 1px solid var(--gold-line);
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf5 100%);
+  border: 1.5px solid #ecdcae;
   border-radius: 18px;
 }
 
 .stat-number {
-  color: var(--berry-deep);
+  color: #d97a86;
   font-size: 27px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.1;
 }
 
 .stat-label {
   color: var(--ink-soft);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
 .table-container {
-  border: 1px solid var(--gold-line);
+  border: 1px solid #eadfbf;
   border-radius: 18px;
   box-shadow: none;
 }
@@ -770,19 +897,38 @@ a.btn-route {
 .btn-toolbar-quiet {
   background: transparent;
   color: var(--ink-soft);
-  border: 1px solid var(--gold-line);
+  border: 1.5px solid #eadbad;
   box-shadow: none;
 }
 
 .btn-toolbar-quiet:hover {
-  background: var(--berry-wash);
-  color: var(--berry-deep);
-  border-color: var(--berry);
+  background: #fff4f6;
+  color: #c96a77;
+  border-color: #f0c2ca;
   box-shadow: none;
 }
 
 .admin-thumb {
-  border: 1px solid var(--gold-line);
+  border: 1px solid #eadfbf;
+}
+
+/* ===========================================================================
+ * 7d. Titulos principais da pagina inicial (Waltograph suave / Disney)
+ * =========================================================================== */
+
+.story-title,
+.details-section-title,
+.music-card-title,
+.rsvp-final-title {
+  font-family: 'Waltograph', 'Great Vibes', cursive;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #de7482;
+  text-shadow: 1px 2px 0 rgba(255, 235, 190, 0.65), 0 4px 12px rgba(232, 140, 150, 0.08);
+}
+
+.story-title span {
+  color: #7fa6d8;
 }
 
 /* ===========================================================================
@@ -804,15 +950,15 @@ a.btn-route {
   justify-content: center;
   min-height: 44px;
   padding: 0 10px;
-  color: var(--ink-soft);
+  color: #7a6258;
   font-size: 13.5px;
-  font-weight: 600;
-  text-decoration-color: var(--gold-line);
+  font-weight: 700;
+  text-decoration-color: #ecd9a8;
   text-underline-offset: 4px;
 }
 
 .royal-footer a:hover {
-  color: var(--berry-deep);
+  color: #c96a77;
   text-decoration-color: currentColor;
 }
 
@@ -823,7 +969,7 @@ a.btn-route {
 .footer-admin-line a {
   font-size: 11.5px;
   font-weight: 500;
-  color: var(--ink-faint);
+  color: #9a8a82;
 }
 
 /* ===========================================================================

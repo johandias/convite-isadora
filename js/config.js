@@ -64,7 +64,7 @@ const CONVITE_CONFIG = {
   presentes: {
     tamanhos: {
       roupa: "Tamanho 2/3 anos",
-      calcado: "Nº 21 ou 22",
+      calcado: "Nº 21/22 e 22/23",
       brinquedo: "Variados"
     },
     pix: {
@@ -80,7 +80,7 @@ const CONVITE_CONFIG = {
       },
       {
         titulo: "👟 Sapatinhos Reais",
-        descricao: "Tamanho Nº 21 e 22 - Sandalinhas macias, tênis de velcro fáceis de calçar e sapatilhas confortáveis."
+        descricao: "Tamanho 21/22 e 22/23 - Sandalinhas macias, tênis de velcro fáceis de calçar e sapatilhas confortáveis."
       },
       {
         titulo: "🧸 Brinquedos Educativos",
@@ -102,7 +102,7 @@ const CONVITE_CONFIG = {
       {
         id: "sug-sapato",
         titulo: "Sapatinho",
-        descricao: "Tamanho 21 ou 22. Sandalinhas macias, tênis de velcro e sapatilhas confortáveis.",
+        descricao: "Tamanho 21/22 e 22/23. Sandalinhas macias, tênis de velcro e sapatilhas confortáveis.",
         categoria: "Sapatinhos",
         tipo: "pessoal",
         imagem: "",

@@ -25,56 +25,51 @@ function initIntroExperience() {
   const btnSkipVideo = document.getElementById("btnSkipVideo");
   const videoTimerTag = document.getElementById("videoTimerTag");
   const btnRewatch = document.getElementById("btnRewatch");
+  const introRoyalCard = document.getElementById("introRoyalCard");
 
-  // Se houver tela de intro, inicializa comportamento de abertura
-  if (introGate) {
-    const hasSeenIntro = sessionStorage.getItem("isadora_intro_seen");
-    const urlParams = new URLSearchParams(window.location.search);
-    const skipViaParam = urlParams.get("convite") === "1";
+  const hasSeenIntro = sessionStorage.getItem("isadora_intro_seen") === "true";
+  const urlParams = new URLSearchParams(window.location.search);
+  const skipViaParam = urlParams.get("convite") === "1";
 
-    if (hasSeenIntro === "true" || skipViaParam) {
-      introGate.classList.add("hidden");
-      introGate.style.display = "none";
-      if (window.fairytaleAudio) {
-        window.fairytaleAudio.playMusic();
-      }
-    }
+  function hideIntroGate() {
+    if (!introGate) return;
+    introGate.classList.add("hidden");
+    introGate.style.display = "none";
   }
 
-  // Clique em "Abrir Convite Real & Vídeo" ou no próprio cartão
-  const introRoyalCard = document.getElementById("introRoyalCard");
+  function playIntroVideo() {
+    if (!videoTheater || !introVideo) {
+      closeVideoAndReveal();
+      return;
+    }
+
+    // Em nova reprodução, tenta com som primeiro (o fallback pode ter deixado mudo).
+    introVideo.muted = false;
+    videoTheater.classList.add("active");
+    introVideo.currentTime = 0;
+
+    const playPromise = introVideo.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        // Autoplay com som pode ser bloqueado na primeira visita (sem gesto do usuário).
+        introVideo.muted = true;
+        const mutedPromise = introVideo.play();
+        if (mutedPromise && typeof mutedPromise.catch === "function") {
+          mutedPromise.catch((err) => {
+            console.log("Erro ao iniciar vídeo automaticamente:", err);
+          });
+        }
+      });
+    }
+  }
 
   function startIntroExperience() {
     if (window.fairytaleAudio) {
       window.fairytaleAudio.unlock();
       window.fairytaleAudio.playSparkle();
     }
-
-    introGate.classList.add("hidden");
-    setTimeout(() => {
-      introGate.style.display = "none";
-    }, 600);
-
-    if (videoTheater && introVideo) {
-      videoTheater.classList.add("active");
-      introVideo.currentTime = 0;
-      introVideo.play().catch((err) => {
-        console.log("Erro ao iniciar vídeo automaticamente:", err);
-      });
-    }
-  }
-
-  if (btnStartIntro) {
-    btnStartIntro.addEventListener("click", (e) => {
-      e.stopPropagation();
-      startIntroExperience();
-    });
-  }
-
-  if (introRoyalCard) {
-    introRoyalCard.addEventListener("click", () => {
-      startIntroExperience();
-    });
+    hideIntroGate();
+    playIntroVideo();
   }
 
   // Faz o quadro acompanhar a proporção real do vídeo. Sem isso o quadro fica
@@ -88,10 +83,36 @@ function initIntroExperience() {
       if (!frame) return;
       frame.style.setProperty("--video-aspect", `${w} / ${h}`);
       // Vídeo em pé não deve esticar até a largura de um widescreen.
-      frame.style.setProperty("--video-max-width", h > w ? "min(92vw, 460px)" : "720px");
+      frame.style.setProperty("--video-max-width", h > w ? "min(92vw, 420px)" : "520px");
     };
     introVideo.addEventListener("loadedmetadata", ajustarProporcaoVideo);
     if (introVideo.readyState >= 1) ajustarProporcaoVideo();
+  }
+
+  // Primeira visita: vai direto para o vídeo (sem mostrar o card de informações).
+  // Visita recorrente: pula a abertura e segue para o convite.
+  if (hasSeenIntro || skipViaParam) {
+    hideIntroGate();
+    if (window.fairytaleAudio) {
+      window.fairytaleAudio.playMusic();
+    }
+  } else {
+    hideIntroGate();
+    playIntroVideo();
+  }
+
+  // Mantido por segurança caso o card volte a ser exibido no futuro.
+  if (btnStartIntro) {
+    btnStartIntro.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startIntroExperience();
+    });
+  }
+
+  if (introRoyalCard) {
+    introRoyalCard.addEventListener("click", () => {
+      startIntroExperience();
+    });
   }
 
   // Atualização do contador do vídeo
@@ -112,6 +133,9 @@ function initIntroExperience() {
   // Botão "Pular / Ver Convite"
   if (btnSkipVideo) {
     btnSkipVideo.addEventListener("click", () => {
+      if (window.fairytaleAudio) {
+        window.fairytaleAudio.unlock();
+      }
       closeVideoAndReveal();
     });
   }
@@ -120,17 +144,19 @@ function initIntroExperience() {
   if (btnRewatch) {
     btnRewatch.addEventListener("click", (e) => {
       e.preventDefault();
-      if (videoTheater && introVideo) {
-        videoTheater.classList.add("active");
-        introVideo.currentTime = 0;
-        introVideo.play();
+      if (window.fairytaleAudio) {
+        window.fairytaleAudio.unlock();
       }
+      playIntroVideo();
     });
   }
 
   function closeVideoAndReveal() {
     sessionStorage.setItem("isadora_intro_seen", "true");
-    if (introVideo) introVideo.pause();
+    if (introVideo) {
+      introVideo.pause();
+      introVideo.muted = false;
+    }
     if (videoTheater) videoTheater.classList.remove("active");
 
     // Efeitos comemorativos ao entrar no convite

@@ -2976,9 +2976,9 @@ img {
 }
 
 .video-frame-royal {
-  max-width: 720px;
-  width: 100%;
-  aspect-ratio: 16 / 9;
+  max-width: var(--video-max-width, 520px);
+  width: min(100%, 92vw);
+  aspect-ratio: var(--video-aspect, 16 / 9);
   background: #000;
   border: 3px solid var(--royal-gold);
   border-radius: 20px;
@@ -2998,8 +2998,8 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  max-width: 720px;
+  width: min(100%, 92vw);
+  max-width: var(--video-max-width, 520px);
   margin-top: 14px;
   gap: 10px;
 }
